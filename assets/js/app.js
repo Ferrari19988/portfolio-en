@@ -34,49 +34,6 @@
     return p[1] + '/' + p[0];
   }
 
-  /* ---------- tabs ---------- */
-  var abas = [
-    { botao: 'aba-projects', painel: 'painel-projects' },
-    { botao: 'aba-inventario', painel: 'painel-inventario' },
-    { botao: 'aba-financeiro', painel: 'painel-financeiro' },
-    { botao: 'aba-sobre', painel: 'painel-sobre' }
-  ];
-  function selecionarAba(idBotao) {
-    document.querySelector('.aviso').hidden = !['aba-inventario', 'aba-financeiro'].includes(idBotao);
-    abas.forEach(function (a) {
-      var ativo = a.botao === idBotao;
-      document.getElementById(a.botao).setAttribute('aria-selected', ativo ? 'true' : 'false');
-      document.getElementById(a.painel).hidden = !ativo;
-    });
-  }
-  abas.forEach(function (a) {
-    document.getElementById(a.botao).addEventListener('click', function () {
-      selecionarAba(a.botao);
-      sincronizarTabindex();
-    });
-  });
-  function sincronizarTabindex() {
-    abas.forEach(function (a) {
-      var b = document.getElementById(a.botao);
-      b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1;
-    });
-  }
-  document.querySelector('.abas').addEventListener('keydown', function (e) {
-    var idx = abas.findIndex(function (a) { return a.botao === document.activeElement.id; });
-    if (idx < 0) return;
-    var novo = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') novo = (idx + 1) % abas.length;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') novo = (idx - 1 + abas.length) % abas.length;
-    else if (e.key === 'Home') novo = 0;
-    else if (e.key === 'End') novo = abas.length - 1;
-    if (novo === null) return;
-    e.preventDefault();
-    document.getElementById(abas[novo].botao).focus();
-    selecionarAba(abas[novo].botao);
-    sincronizarTabindex();
-  });
-  sincronizarTabindex();
-
   /* ---------- event log (in memory only) ---------- */
   var eventos = [];
 

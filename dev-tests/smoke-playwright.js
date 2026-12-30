@@ -33,6 +33,35 @@ const { chromium } = require('playwright');
       doc.sw <= doc.cw + 1);
 
     check(rotulo + ' catalog', await pagina.locator('.project:visible').count() === 9);
+    await pagina.click('a.showcase[href="#desk"]');
+    await pagina.waitForSelector('#queue button');
+    check(rotulo + ' desk', await pagina.innerText('#desk-open') === '4');
+    await pagina.click('#routeTicket');
+    check(rotulo + ' escalation', await pagina.innerText('#desk-routed') === '1');
+    await pagina.click('#nextTicket');
+    await pagina.click('#routeTicket');
+    check(rotulo + ' resolution', await pagina.innerText('#desk-rate') === '50%');
+    await pagina.click('#deskReset');
+    await pagina.locator('#queue button').nth(1).click();
+    await pagina.click('#escalate');
+    check(rotulo + ' manual review', await pagina.innerText('#desk-rate') === '0%');
+    await pagina.click('#returnDemo');
+    await pagina.click('a.showcase[href="#messaging"]');
+    await pagina.waitForSelector('#audience tr');
+    check(rotulo + ' suppression', await pagina.innerText('#allowed') === '5' && await pagina.innerText('#blocked') === '4');
+    await pagina.selectOption('#segment','leads');
+    await pagina.selectOption('#template','catalog');
+    await pagina.click('#review');
+    check(rotulo + ' preview', (await pagina.innerText('#delivery')).includes('Elis, Fred'));
+    await pagina.selectOption('#sender',{index:1});
+    check(rotulo + ' change requires review', !await pagina.isVisible('#simulate'));
+    await pagina.click('#review');
+    await pagina.click('#simulate');
+    check(rotulo + ' simulation', await pagina.isDisabled('#segment') && await pagina.locator('#audience tr').count() === 3);
+    await pagina.click('#messagingReset');
+    check(rotulo + ' reset', await pagina.innerText('#records') === '9');
+    await pagina.click('#returnDemo');
+    await pagina.click('#p03 .project-demo');
     await pagina.click('#correct');
     check(rotulo + ' order validated', await pagina.innerText('#observed') === '12');
     await pagina.click('#correct');
@@ -59,7 +88,7 @@ const { chromium } = require('playwright');
     await pagina.click('#p15 a');
     await pagina.waitForSelector('#p15 details p');
     check(rotulo + ' language', (await pagina.getAttribute('#language','href')).endsWith('#p15'));
-    await pagina.click('[data-go="inventario"]');
+    await pagina.click('#p01 .project-demo');
     await pagina.waitForSelector('#painel-inventario');
 
     // inventário: filtros
@@ -86,7 +115,8 @@ const { chromium } = require('playwright');
     check(`${rotulo}: checkbox terminal desabilitado após concluir`, await l1c.getByRole('checkbox').first().isDisabled());
 
     // reset limpa histórico do inventário e preserva o do financeiro
-    await pagina.click('#aba-financeiro');
+    await pagina.click('#returnDemo');
+    await pagina.click('#p02 .project-demo');
     check(`${rotulo}: aba financeira visível`, await pagina.locator('#painel-financeiro').isVisible());
 
     // financeiro: sem total-raiz, margem em percentual
@@ -105,25 +135,23 @@ const { chromium } = require('playwright');
     const evFinDepois = await pagina.locator('#inv-eventos').textContent();
     check(`${rotulo}: reset financeiro limpa histórico do financeiro`, !evFinDepois.includes('Financial scenario: Optimised scenario (fictional)'));
     // reset do inventário preserva eventos do financeiro
-    await pagina.click('#aba-inventario');
+    await pagina.click('#returnDemo');
+    await pagina.click('#p01 .project-demo');
     await pagina.click('#inv-reset');
     const evTxt = await pagina.locator('#inv-eventos').textContent();
     check(`${rotulo}: reset do inventário limpa histórico do inventário`, !evTxt.includes('checklist]') && !evTxt.includes('Block: B1'));
     check(`${rotulo}: reset do inventário preserva eventos do financeiro`, evTxt.includes('Finance: state reset'));
 
-    // teclado na tablist
-    await pagina.focus('#aba-inventario');
-    await pagina.keyboard.press('ArrowRight');
-    check(`${rotulo}: ArrowRight move seleção e foco`,
-      (await pagina.locator('#aba-financeiro').getAttribute('aria-selected')) === 'true'
-      && await pagina.evaluate(() => document.activeElement.id === 'aba-financeiro'));
-    await pagina.keyboard.press('End');
-    check(`${rotulo}: End vai à última aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-sobre'));
-    await pagina.keyboard.press('Home');
-    check(`${rotulo}: Home volta à primeira aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-projects'));
-
+    // Keyboard navigation between project pages.
+    await pagina.focus('#returnDemo');
+    await pagina.keyboard.press('Enter');
+    await pagina.waitForSelector('#painel-projects');
+    check(rotulo + ' project focus', await pagina.evaluate(() => document.activeElement.matches('#p01 .project-demo')));
+    await pagina.focus('#p02 .project-demo');
+    await pagina.keyboard.press('Enter');
+    await pagina.waitForSelector('#painel-financeiro');
+    check(rotulo + ' demo focus', await pagina.evaluate(() => document.activeElement.matches('#painel-financeiro h2')));
     // colunas alcançáveis via rolagem interna (fluxo tem 5 colunas)
-    await pagina.click('#aba-financeiro');
     const alcancavel = await pagina.evaluate(() => {
       const c = document.querySelector('#fin-fluxo');
       c.scrollLeft = c.scrollWidth; // rola ao máximo
