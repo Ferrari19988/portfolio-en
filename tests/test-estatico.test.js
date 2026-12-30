@@ -8,7 +8,8 @@ const linkedIn = 'https://www.linkedin.com/in/jo%C3%A3o-pedro-ferrari/';
 const github = 'https://github.com/Ferrari19988';
 const RAIZ = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(RAIZ, 'assets/css/styles.css'), 'utf8');
+const cssDir = path.join(RAIZ, 'assets/css');
+const css = fs.readdirSync(cssDir).filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(path.join(cssDir, f), 'utf8')).join('\n');
 const jsDir = path.join(RAIZ, 'assets/js');
 const js = fs.readdirSync(jsDir).map(f => fs.readFileSync(path.join(jsDir, f), 'utf8')).join('\n');
 
@@ -132,9 +133,19 @@ test('Project catalog has matching stable links, filters and translated content'
   });
   assert.ok(html.includes('id="language" href="../portfolio/"'));
   assert.doesNotMatch(html, /role="tab(list|panel)?"/);
-  for (const anchor of ['desk','messaging','order','inventory','finance']) {
+  for (const anchor of ['desk','crm','kanban','messaging','order','inventory','finance']) {
     assert.ok(html.includes('href="#' + anchor + '"'));
   }
   assert.equal((html.match(/class="showcase /g) || []).length, 2);
   assert.ok(!/\.innerHTML|insertAdjacentHTML|document\.write/.test(js));
+});
+
+test('Featured demos have local previews and their entry points are available', () => {
+  for (const demo of ['desk','crm']) {
+    assert.ok(html.includes('id="demo-'+demo+'"'));
+    assert.ok(css.includes('../img/'+demo+'.jpg'));
+    assert.ok(fs.statSync(path.join(RAIZ,'assets/img',demo+'.jpg')).size > 1000);
+  }
+  assert.ok(html.includes('assets/js/crm.js'));
+  assert.ok(html.includes('assets/css/showroom.css'));
 });

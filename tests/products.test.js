@@ -24,3 +24,29 @@ test('An opt-out blocks matching contacts across segments', () => {
   assert.equal(audience('clients',data)[0].status,'out');
   assert.equal(audience('clients',data.reverse())[0].status,'out');
 });
+
+const {sampleDeals,statement}=require('../assets/js/crm');
+test('Revenue by practice reconciles with the selected period and simulated deductions', () => {
+  const deals = sampleDeals();
+  const full = statement(deals,6,false);
+  assert.equal(full.billed,565000);
+  assert.equal(full.balance,244000);
+  assert.equal(statement(deals,3,false).billed,330000);
+  const june = statement(deals,1,true);
+  assert.equal(june.billed,120520);
+  assert.equal(june.expenses,65000);
+  assert.equal(june.byArea.reduce((a,b)=>a+b),june.billed);
+});
+test('Marking a deal won changes June once and can be undone', () => {
+  const deals=sampleDeals();
+  const before=statement(deals,6,false);
+  const deal=deals[0];
+  deal.stage=3;
+  const after=statement(deals,6,false);
+  assert.equal(after.balance-before.balance,deal.value);
+  assert.equal(after.byArea[deal.area]-before.byArea[deal.area],deal.value);
+  assert.deepEqual(after.months.slice(0,5),before.months.slice(0,5));
+  assert.deepEqual(statement(deals,6,false),after);
+  deal.stage=2;
+  assert.deepEqual(statement(deals,6,false),before);
+});

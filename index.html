@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>João Pedro Ferrari · Software, automation and applied AI</title>
   <meta name="author" content="João Pedro Ferrari">
-  <meta name="description" content="Explore Desk and Messaging through interactive support, CRM and campaign demos. Browse João Pedro Ferrari’s 57 software projects.">
+  <meta name="description" content="Try a support inbox and a legal CRM with a financial dashboard and Kanban board. Explore 57 projects by João Pedro Ferrari.">
   <meta property="og:title" content="João Pedro Ferrari · Software, automation and applied AI">
-  <meta property="og:description" content="Try Desk and Messaging and explore 57 software, AI and automation projects.">
+  <meta property="og:description" content="Try a support inbox and a legal CRM with a financial dashboard and Kanban board. Explore 57 projects by João Pedro Ferrari.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/products.css">
+  <link rel="stylesheet" href="assets/css/showroom.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
@@ -35,23 +36,19 @@
     <section id="painel-projects">
       <div class="intro">
         <div><div class="kicker">57 projects <span>/</span> 8 areas</div>
-        <h1>Software for support and sales</h1></div>
-        <div><p>I build automations that connect AI, CRM and operations. Try two workflows from my work with sample data.</p>
+        <h1>Software for support and operations</h1></div>
+        <div><p>I connect AI, CRM and business workflows. Explore two interactive demos I built with sample data to show how these tools work.</p>
           <div class="tech-line">Python &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; PostgreSQL</div>
         </div>
       </div>
       <div class="showcases">
         <a class="showcase desk" href="#desk">
-          <div class="mock" aria-hidden="true"><div class="mini-app"><div class="window-top"><strong>Inbox <em>4</em></strong><span>● &nbsp;Demo</span></div>
-            <div class="window-content"><div class="tiny-queue"><div><i>L</i><b>Lia<small>Duplicate charge</small></b><span>WhatsApp</span></div><div><i>T</i><b>Tom<small>Invoice copy</small></b><span>Email</span></div><div><i>E</i><b>Eva<small>Cancel membership</small></b><span>Chat</span></div></div>
-            <div class="tiny-thread"><strong>Lia</strong><span>Was I charged twice?</span><small>AI suggestion</small><b>Escalate to billing ↗</b></div></div></div></div>
-          <div class="product-copy"><h2><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2zM21 12h-4v5h4M11 20h2"/></svg></i>Desk</h2><p>Take over the support queue. Review AI suggestions and track first-contact resolution.</p><span>Try demo <b aria-hidden="true">→</b></span></div>
+          <div class="screen-shot" aria-hidden="true"></div>
+          <div class="product-copy"><h2><i><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 15v-4a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-4M4 11h4v6H5a1 1 0 0 1-1-1zM20 11h-4v6h4"/></svg></i>Desk</h2><p>Work through a multichannel inbox with AI assistance. Review suggested replies and decide which tickets to escalate.</p><span>Open inbox →</span></div>
         </a>
-        <a class="showcase messaging" href="#messaging">
-          <div class="mock" aria-hidden="true"><div class="mini-app"><div class="window-top"><strong>Campaign · WhatsApp</strong><span>● &nbsp;Draft</span></div>
-            <div class="window-content"><div class="tiny-audience"><b>CRM audience</b><div class="ring"><strong>5<small> / 9</small></strong></div><span>Eligible contacts</span></div>
-            <div class="tiny-message"><strong>Preview</strong><span>Hi Ana! Interested in our free workshop on Thursday?</span><small>4 records excluded</small></div></div></div></div>
-          <div class="product-copy"><h2><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7zM11 14 21 3"/></svg></i>Messaging</h2><p>Build a WhatsApp campaign. Select a CRM audience and see who is eligible to receive the message.</p><span>Try demo <b aria-hidden="true">→</b></span></div>
+        <a class="showcase law" href="#crm">
+          <div class="screen-shot" aria-hidden="true"></div>
+          <div class="product-copy"><h2><i><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/></svg></i>Legal CRM</h2><p>Explore revenue and expenses over time. Win a deal on the Kanban board and see how it changes billing.</p><span>Open dashboard →</span></div>
         </a>
       </div>
       <details id="roi">
@@ -241,6 +238,7 @@
           <p>When opening an opportunity, staff need to decide how to assign commercial responsibility and when to save the record.</p>
           <p class="measure"><span>What to measure</span>Records that require a second save attempt</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
+          <div class="crm-links"><a href="#crm" class="project-demo">Financial dashboard →</a><a href="#kanban" class="project-demo">Kanban →</a></div>
           <details><summary>Contribution</summary><p>Optional allocation step, save validation and deployment setup.</p></details>
         </article>
         <article class="project" id="p19" data-area="people" data-tech="PHP,Python,JavaScript">
@@ -567,29 +565,116 @@
       <a href="#home" id="returnDemo">← Back to portfolio</a>
       <span>Interactive demo · Sample data</span>
     </div>
-    <section id="demo-desk" class="demo-page desk" hidden>
-      <div class="demo-head"><div><h1>Desk</h1><p>Pick a ticket, review the suggestion and decide whether to apply it. All replies are simulated.</p></div>
-        <button type="button" id="deskReset">Reset demo</button></div>
-      <dl class="stats"><div><dt>Open</dt><dd id="desk-open"></dd></div><div><dt>Resolved</dt><dd id="desk-resolved"></dd></div><div><dt>Escalated</dt><dd id="desk-routed"></dd></div><div><dt>First-contact resolution</dt><dd id="desk-rate"></dd></div></dl>
-      <div class="workspace">
-        <div class="pane inbox"><h2>Inbox</h2><div id="queue"></div></div>
-        <div class="pane thread">
-          <h2 id="caseName"></h2>
-          <p id="caseBody" class="bubble"></p>
-          <div class="recommend"><strong>✦ AI triage</strong><p id="reason"></p></div>
-          <h3 id="replyLabel"></h3><p id="response"></p>
-          <p id="outcome" role="status"></p>
-          <div class="buttons">
-            <button class="cta" id="routeTicket" type="button"></button>
-            <button type="button" id="escalate" hidden>Request human review</button>
+    <section id="demo-desk" class="demo-page studio" hidden>
+      <div class="product-ui desk-ui">
+        <div class="app-bar"><h1><i><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 15v-4a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-4M4 11h4v6H5a1 1 0 0 1-1-1zM20 11h-4v6h4"/></svg></i>Desk</h1>
+          <div class="desk-nav"><button type="button" id="inboxView" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 12l3-8h12l3 8v7H3zM3 12h5l2 3h4l2-3h5"/></svg>Inbox</button>
+          <button type="button" id="reportView" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg>Analytics</button></div>
+          <button type="button" class="refresh" id="deskReset"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></svg> Reset</button><span class="operator" aria-hidden="true">JP</span>
+        </div>
+        <div id="deskWork">
+          <div class="desk-list">
+            <div class="row-head"><h2>Conversations</h2><b id="deskCount"></b></div>
+            <div class="desk-filter"><button id="allTickets" aria-pressed="true" type="button">All</button><button type="button" id="pendingTickets" aria-pressed="false">Open</button></div>
+            <div id="queue"></div>
+            <p id="queueEmpty" hidden>Queue complete.</p>
           </div>
-          <button class="cta" id="nextTicket" type="button" hidden>Next ticket →</button>
+          <div class="discussion">
+            <div class="chat-top"><span id="chatFace" class="initials"></span><div><h2 id="caseName"></h2><small id="caseChannel"></small></div><span id="chatStatus"></span></div>
+            <div class="transcript">
+              <div class="time-divider">Today</div>
+              <div class="conversation-start"><div id="greeting"></div><small id="greetingTime"></small></div>
+              <div class="outbound"><div id="welcomeReply"></div><small id="agentTime"></small></div>
+              <div class="incoming"><div id="caseBody"></div><small id="caseTime"></small></div>
+            </div>
+            <div class="compose">
+              <div class="hint"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M10 3q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9M19 2v6m-3-3h6"/></svg> <strong id="replyLabel"></strong></div>
+              <p id="response"></p>
+              <p id="outcome" role="status"></p>
+              <div class="desk-actions">
+                <button type="button" id="escalate" hidden>Request human review</button>
+                <button type="button" class="action" id="routeTicket"></button>
+                <button type="button" class="action" id="nextTicket" hidden>Next ticket →</button>
+              </div>
+            </div>
+          </div>
+          <div class="contact">
+            <h2>Contact profile</h2>
+            <div class="contact-name"><span id="profileFace" class="initials"></span><strong id="profileName"></strong><small id="profileType"></small></div>
+            <dl>
+              <div><dt>Ticket</dt><dd id="protocol"></dd></div>
+              <div><dt>Channel</dt><dd id="contactChannel"></dd></div>
+              <div><dt>Priority</dt><dd id="priority"></dd></div>
+              <div><dt>Team</dt><dd id="deskTeam"></dd></div>
+            </dl>
+            <div class="ai-card"><strong><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M10 3q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9M19 2v6m-3-3h6"/></svg>AI analysis</strong><p id="reason"></p></div>
+            <button type="button" class="inline-link" id="seeReport">View analytics →</button>
+          </div>
+        </div>
+        <div id="deskReport" hidden>
+          <h2>Support performance</h2>
+          <dl class="metrics"><div class="metric clock"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 2"/></svg> <span>Open</span></dt><dd id="desk-open">—</dd></div><div class="metric inbox"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 12l3-8h12l3 8v7H3zM3 12h5l2 3h4l2-3h5"/></svg> <span>Resolved</span></dt><dd id="desk-resolved">—</dd></div><div class="metric send"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 10 21 3l-6 18-4-7zM11 14 21 3"/></svg> <span>Escalated</span></dt><dd id="desk-routed">—</dd></div><div class="metric chart"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg> <span>First-contact resolution</span></dt><dd id="desk-rate">—</dd></div></dl>
+          <div id="reportRows"></div>
         </div>
       </div>
       <div class="context">
         <p><strong>Measurement</strong> In this simulation, the rate divides first-contact resolutions by all handled tickets, including escalations.</p>
         <p><strong>My contribution</strong> I worked on triage rules, specialist configuration and resolution metrics. <a href="#p28">#28</a> · <a href="#p29">#29</a></p>
       </div>
+    </section>
+    <section id="demo-crm" class="demo-page studio" hidden>
+      <div class="product-ui crm-ui">
+        <div class="app-bar"><h1><i><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/></svg></i>Legal CRM</h1>
+          <nav><a id="toFinance" href="#crm"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg>Finance</a><a id="toKanban" href="#kanban"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 4h5v16H3zM10 4h5v10h-5zM17 4h4v13h-4z"/></svg>Kanban</a></nav>
+          <button type="button" class="refresh" id="crmReset"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></svg> Reset</button><span class="operator" aria-hidden="true">JP</span>
+        </div>
+        <div class="ledger" id="ledger">
+          <div class="panel-heading"><div><small>OVERVIEW &nbsp; / &nbsp; 2026</small><h2>Financial overview</h2></div>
+            <div class="period"><div id="basis">
+              <button type="button" id="gross" aria-pressed="true">Gross</button>
+              <button type="button" id="netBasis" aria-pressed="false">Net</button></div>
+              <label><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg><select id="period" aria-label="Period">
+                <option value="6">Jan – Jun 2026</option><option value="3">Apr – Jun 2026</option><option value="1">June 2026</option>
+              </select></label>
+            </div>
+          </div>
+          <dl class="metrics"><div class="metric up"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7"/></svg> <span>Revenue</span></dt><dd id="billed">—</dd></div><div class="metric down"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 6l6 6 4-4 8 10m-7 0h7v-7"/></svg> <span>Expenses</span></dt><dd id="expenses">—</dd></div><div class="metric wallet"><dt><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M20 9V6H4v14h16v-4M4 6l13-4v4M22 10h-7v5h7z"/></svg> <span>Operating profit</span></dt><dd id="balance">—</dd></div></dl>
+          <div class="figures">
+            <div class="surface">
+              <div class="row-head"><h3>Revenue and expenses</h3><small>BRL</small></div>
+              <div class="legend"><span>Revenue</span><span>Expenses</span></div>
+              <div id="plot"><div id="axis"></div><div id="barChart"></div></div>
+              <p id="monthDetail" role="status"></p>
+            </div>
+            <div class="surface"><h3>Revenue by practice</h3>
+              <div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true" id="donut"></svg><strong>4<small>practices</small></strong></div>
+              <div id="breakdown"></div>
+            </div>
+          </div>
+          <div class="surface activity"><div class="row-head"><h3>June deals won</h3><a href="#kanban">Open Kanban →</a></div>
+            <div id="wonList"></div>
+          </div>
+          <p class="footnote">In this demo, won deals are billed in June. Net revenue deducts a simulated 8% from gross revenue.</p>
+        </div>
+        <div id="pipeline" class="ledger" hidden>
+          <div class="panel-heading"><div><small>SALES · JUNE 2026</small><h2>Deal pipeline</h2></div>
+            <div class="period"><label><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 21v-2a8 6 0 0 1 16 0v2M12 3a4 4 0 1 0 .01 0"/></svg><select id="owner" aria-label="Owner"><option value="all">All team members</option></select></label></div>
+          </div>
+          <div id="forecast"></div>
+          <p class="board-tip">Drag a card or open a deal to change its stage and owner. Won deals update the financial dashboard.</p>
+          <div id="lanes"></div>
+          <div class="board-bottom"><p id="savedDeal" role="status"></p><a href="#crm">View financial dashboard →</a></div>
+        </div>
+        <dialog id="dealDialog" aria-labelledby="dealTitle"><form id="dealForm">
+          <div class="row-head"><small id="dealId"></small><button type="button" id="dismissDeal" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+          <h2 id="dealTitle"></h2><p id="dealInfo"></p><strong id="dealAmount"></strong>
+          <label>Owner<select id="assignee"></select></label>
+          <label>Stage<select id="stage"></select></label>
+          <p class="footnote">The Won stage adds the deal to June gross billing. Moving it back removes the entry.</p>
+          <button class="action" type="submit">Save changes</button>
+        </form></dialog>
+      </div>
+      <div class="context"><p><strong>My contribution</strong> I worked on owner assignment and validation when saving opportunities. This demo illustrates the sales and finance workflow with sample data. <a href="#p18">#18</a></p></div>
     </section>
     <section id="demo-messaging" class="demo-page messaging" hidden>
       <div class="demo-head"><div><h1>Messaging</h1><p>Set up a campaign and review the audience before simulating delivery. No messages leave the browser.</p></div>
@@ -703,6 +788,7 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/impact.js"></script>
   <script src="assets/js/products.js"></script>
+  <script src="assets/js/crm.js"></script>
   <script src="assets/js/projects.js"></script>
 </body>
 </html>

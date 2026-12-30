@@ -6,9 +6,9 @@ Browse 57 projects across eight areas. Filter by business area and technology, o
 
 The interactive examples are independent demonstrations with synthetic data. They do not establish sole authorship or production outcomes.
 
-[Desk](https://ferrari19988.github.io/portfolio-en/#desk) · [Messaging](https://ferrari19988.github.io/portfolio-en/#messaging) · [Orders](https://ferrari19988.github.io/portfolio-en/#order) · [Inventory](https://ferrari19988.github.io/portfolio-en/#inventory) · [Finance](https://ferrari19988.github.io/portfolio-en/#finance)
+[Desk](https://ferrari19988.github.io/portfolio-en/#desk) · [Legal CRM](https://ferrari19988.github.io/portfolio-en/#crm) · [Kanban](https://ferrari19988.github.io/portfolio-en/#kanban) · [Messaging](https://ferrari19988.github.io/portfolio-en/#messaging) · [Orders](https://ferrari19988.github.io/portfolio-en/#order) · [Inventory](https://ferrari19988.github.io/portfolio-en/#inventory) · [Finance](https://ferrari19988.github.io/portfolio-en/#finance)
 
-Desk and Messaging simulate a support queue and campaign review. All data is fictional. All actions stay in the browser and no messages are sent.
+Desk simulates a support inbox and tracks first-contact resolution. In the legal CRM, move a deal to Won and see how the financial dashboard changes. The Messaging demo remains in the catalog. All data is fictional, actions stay in the browser and no messages are sent.
 
 ## Business impact
 

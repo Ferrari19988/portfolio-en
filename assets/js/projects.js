@@ -46,7 +46,7 @@
   });
 
   const pages = new Map([
-    ['#desk','demo-desk'], ['#messaging','demo-messaging'], ['#order','demo-order'],
+    ['#desk','demo-desk'], ['#crm','demo-crm'], ['#kanban','demo-crm'], ['#messaging','demo-messaging'], ['#order','demo-order'],
     ['#inventory','painel-inventario'], ['#finance','painel-financeiro'], ['#about','painel-sobre']
   ]);
   const title = document.title;
@@ -54,13 +54,19 @@
   let originLink;
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (link && pages.has(link.hash) && !event.ctrlKey && !event.metaKey) originLink = link;
+    if (link && !link.closest('.product-ui') && pages.has(link.hash) && !event.ctrlKey && !event.metaKey) originLink = link;
   });
   function restore() {
     const hash = location.hash;
     if (hash === '#conteudo') return;
     const page = pages.get(hash);
     const returning = main.hidden;
+    document.body.classList.toggle('showroom', page === 'demo-crm' || page === 'demo-desk');
+    if ($('dealDialog').open) $('dealDialog').close();
+    $('ledger').hidden = hash === '#kanban';
+    $('pipeline').hidden = hash !== '#kanban';
+    $('toFinance').setAttribute('aria-current',hash === '#crm' ? 'page' : 'false');
+    $('toKanban').setAttribute('aria-current',hash === '#kanban' ? 'page' : 'false');
     main.hidden = !!page;
     for (const id of pages.values()) $(id).hidden = id !== page;
     $('demo-nav').hidden = !page;
@@ -69,7 +75,7 @@
     setLink(hash);
     document.title = title;
     if (page) {
-      const heading = $(page).querySelector('h1, h2');
+      const heading = hash === '#kanban' ? $('pipeline').querySelector('h2') : $(page).querySelector('h1, h2');
       document.title = hash === '#about' ? heading.textContent : heading.textContent + ' · ' + document.querySelector('.author').textContent;
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});

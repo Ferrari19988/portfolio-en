@@ -70,7 +70,7 @@ test('Every project has a metric and the brief is a single local PDF page', () =
   const pdf = fs.readFileSync(path.join(__dirname, '..', brief), 'latin1');
   assert.ok(pdf.startsWith('%PDF-'));
   assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
-  for (const section of ['desk','messaging','order','roi']) {
+  for (const section of ['desk','crm','order','roi']) {
     assert.ok(pdf.includes('https://ferrari19988.github.io/portfolio'+(en?'-en':'')+'/#'+section));
   }
 });
