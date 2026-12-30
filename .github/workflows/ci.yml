@@ -1,0 +1,22 @@
+# CI: validation and tests only. No auto-deploy, secrets or additional permissions.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22  # workflow Node version
+      - name: Node tests (no dependencies)
+        run: node --test tests/*.test.js
+      - name: Static package validation
+        run: |
+          test -f .nojekyll
+          test -f index.html
+          ! grep -RniE "node_modules|\.env" --include="*.html" --include="*.js" --include="*.css" .
