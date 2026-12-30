@@ -137,10 +137,14 @@
  .pane select { font-size:16px }
  .audience-scroll { max-height:190px }
 }
-@media(max-width:650px){
- .topo-interno { flex-wrap:wrap;gap:6px;padding-block:10px }
+.linkedin,.top-links .linkedin { color:#095ea7;font-weight:650;white-space:nowrap }
+@media(max-width:780px){
+ .topo-interno { flex-wrap:wrap;gap:0 6px;padding-block:10px }
+ .topo-interno::after { content:"";flex-basis:100%;height:6px }
  .top-links { display:contents }
- .top-links a:not(.brief):not(#language) { order:1;font-size:13px;padding-top:5px;flex:1 1 28%;text-align:center }
+ .top-links a:not(.brief):not(#language) { order:1;font-size:13px;padding-top:5px;flex:1 1 20%;text-align:center }
+}
+@media(max-width:650px){
  #demo-nav { margin-block:16px;gap:6px }
  .mock { padding-inline:14px }
  .window-top { padding:12px;font-size:12px }

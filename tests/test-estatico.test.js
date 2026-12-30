@@ -4,6 +4,8 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const linkedIn = 'https://www.linkedin.com/in/jo%C3%A3o-pedro-ferrari/';
+const github = 'https://github.com/Ferrari19988';
 const RAIZ = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(RAIZ, 'assets/css/styles.css'), 'utf8');
@@ -29,7 +31,8 @@ test('No inline scripts or styles in HTML', () => {
 
 test('No external network references in HTML, CSS or JS', () => {
   for (const [nome, conteudo] of [['html', html], ['css', css], ['js', js]]) {
-    assert.ok(!/https?:\/\//i.test(conteudo.replace(/https:\/\/github\.com\/Ferrari19988/g, '')), `${nome} sem URLs externas`);
+    assert.ok(!/https?:\/\//i.test(conteudo.replace(/<a [^>]*href="(https?:\/\/[^"]+)"[^>]*>/g, (tag, href) =>
+      nome === 'html' && [github, linkedIn].includes(href) ? tag.replace(href, '') : tag)), `${nome} sem URLs externas`);
   }
 });
 
@@ -45,10 +48,13 @@ test('No free-text inputs', () => {
   assert.ok(!/<(input[^>]*type=["'](?:text|email|tel|url|search)|textarea)/i.test(html), 'só checkboxes/selects/botões');
 });
 
-test('External links point only to the public Ferrari GitHub profile', () => {
+test('External links point only to the public GitHub and LinkedIn profiles', () => {
   const links = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => m[1]);
-  assert.ok(links.length > 0, 'há link do GitHub');
-  links.forEach(l => assert.strictEqual(l, 'https://github.com/Ferrari19988'));
+  assert.deepEqual(new Set(links), new Set([github, linkedIn]));
+  assert.equal(links.filter(l => l === linkedIn).length, 3);
+  assert.match(html, /<header[\s\S]*?class="linkedin"[^>]+rel="noopener noreferrer">LinkedIn/);
+  const file = html.match(/href="(assets\/Ferrari-(?:PT|EN)\.pdf)"/)[1];
+  assert.ok(fs.readFileSync(path.join(RAIZ, file), 'latin1').includes('/URI (' + linkedIn + ')'));
 });
 
 test('CI runs tests without deployment', () => {

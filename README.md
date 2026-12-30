@@ -1,6 +1,6 @@
 # João Pedro Ferrari | Software and operations portfolio
 
-[Open the portfolio](https://ferrari19988.github.io/portfolio-en/) · [Português](https://ferrari19988.github.io/portfolio/)
+[Open the portfolio](https://ferrari19988.github.io/portfolio-en/) · [Português](https://ferrari19988.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-pedro-ferrari/)
 
 Browse 57 projects across eight areas. Filter by business area and technology, open the contribution notes and share a specific entry using its number. Switching languages keeps the same project or demo open. Related editions are grouped, and client names and private links are omitted.
 
