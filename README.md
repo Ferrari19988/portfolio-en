@@ -1,2 +1,70 @@
-# portfolio-en
-English edition of my interactive software and operations portfolio: inventory planning and financial management demos, with synthetic data and automated tests.
+# Ferrari | Software and operations portfolio
+
+**English edition** of the original portfolio, featuring two interactive independent demonstrations that use exclusively synthetic data.
+
+> These demonstrations are not production systems or copies of the originals. They do not establish authorship of the source projects. Involvement and outcomes of the source projects will be detailed after validation.
+
+## Projects
+
+| Demo | Business problem | Functionality |
+| --- | --- | --- |
+| Operational inventory | Plan and monitor inventory requests against available daily capacity. | Workload by block/day, checklists, guarded status transitions, filters and an in-memory event log. |
+| Financial management | Understand operating performance and cash flow across alternative scenarios and units. | Hierarchical profit and loss (P&L), monthly cash flow, operating margin, and arithmetic reconciliation based on source line items. |
+
+The inventory workflow requires a complete checklist before completion and sufficient capacity before starting work. Financial totals are recalculated from line items instead of being hard-coded. Both demos have independent reset controls and keyboard-accessible tabs. Wide tables scroll within their own panels.
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+No build, backend, external dependencies, CDN, or data collection. Use any modern browser.
+
+## Automated tests
+
+```bash
+node --test tests/*.test.js
+```
+
+Node 18+; zero dependencies. Tests cover workflow guards, workload calculation, filters, fixture reset, P&L reconciliation, cash flow, and restrictive static security rules. For optional browser smoke tests (desktop, mobile, keyboard, overflow and reset), see [dev-tests/README.md](dev-tests/README.md).
+
+## Architecture and delivery
+
+- Vanilla HTML, CSS and JavaScript. The interface uses native DOM APIs rather than injecting HTML.
+- Fixture data and pure, testable business logic are separated from the UI.
+- No persistent storage, external requests, login, or free-text fields.
+- CI runs tests and static checks on push and pull requests.
+- GitHub Pages deployment is **manual only** (workflow_dispatch); the workflow runs tests, builds a static artifact, and deploys only if the tests pass.
+- Direct workflow actions are pinned to commit SHAs. Transitive dependencies are not automatically pinned by this mechanism.
+
+See [Architecture decision](docs/ADR-001.md) and [Publication guide](docs/PUBLISHING.md).
+
+## Repository structure
+
+```text
+index.html                  Single-page app with tabs
+assets/css/styles.css       Styles without a framework
+assets/js/fix-*.js          Synthetic fixtures
+assets/js/logica-*.js       Pure business logic
+assets/js/app.js            Native DOM UI
+tests/                      Dependency-free Node tests
+dev-tests/                  Optional Playwright browser smoke tests
+docs/                       Architecture and publication documentation
+.nojekyll                   Static GitHub Pages marker
+.github/workflows/ci.yml    Automated tests (no deployment)
+.github/workflows/publish.yml  Manual deployment with test gate
+```
+
+## Scope and limitations
+
+- All units, scenarios and figures are fictitious; monetary values remain in Brazilian reais (BRL).
+- Reloading the page resets the in-memory data; no user or client information is collected.
+- No WhatsApp, ERP, Supabase, backend, login, attachments, uploads, or analytics are included.
+- Basic keyboard accessibility is implemented; no formal accessibility audit has been carried out.
+- The Content Security Policy is specified via a meta tag. The frame-ancestors directive requires an HTTP header and is not enforced by a meta tag.
+- GitHub Pages availability is subject to the account plan and service limits.
+- No licence has been specified; absence of a licence does not authorise code reuse.
+
+Version 1.0.2 — translated English edition. Internal code identifiers are preserved to avoid changing behaviour.

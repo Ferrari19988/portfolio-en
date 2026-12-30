@@ -1,0 +1,26 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and build (no runtime dependencies)
+node_modules/
+dist/
+
+# Secrets and environment — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Playwright and test artifacts (development only)
+test-results/
+playwright-report/
+.playwright/
+
+# Locally generated packages
+*.zip
