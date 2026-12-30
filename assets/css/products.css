@@ -1,5 +1,5 @@
 /* Project overview and interactive, local product examples */
-.identity { text-decoration:none;color:inherit }
+.identity { text-decoration:none;color:inherit;white-space:nowrap }
 .intro { display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:6%;margin:42px 0 30px }
 .kicker { text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#2155af }
 .kicker span { color:#98abc3;padding-inline:8px }
@@ -137,7 +137,7 @@
  .pane select { font-size:16px }
  .audience-scroll { max-height:190px }
 }
-@media(max-width:540px){
+@media(max-width:650px){
  .topo-interno { flex-wrap:wrap;gap:6px;padding-block:10px }
  .top-links { display:contents }
  .top-links a:not(.brief):not(#language) { order:1;font-size:13px;padding-top:5px;flex:1 1 28%;text-align:center }
@@ -157,7 +157,18 @@
  .stats dd { font-size:22px }
  .preview { padding:14px }
 }
+@media(max-width:520px){
+ .identity { font-size:18px;gap:6px }
+ .top-links .brief,.top-links #language { font-size:12px }
+}
+@media(max-width:440px){
+ .top-links .brief span,.identity .monogram { display:none }
+ .identity { font-size:17px }
+}
 @media(max-width:365px){
+ .identity { font-size:16px }
+ .top-links #language { padding:6px }
+ .top-links #language span { display:none }
  .tiny-queue i { display:none }
  .window-top { padding:10px 8px;font-size:10px }
  .tiny-message,.tiny-thread { padding:8px }

@@ -70,7 +70,7 @@
     document.title = title;
     if (page) {
       const heading = $(page).querySelector('h1, h2');
-      document.title = heading.textContent + ' · Ferrari';
+      document.title = hash === '#about' ? heading.textContent : heading.textContent + ' · ' + document.querySelector('.author').textContent;
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});
       window.scrollTo(0,0);

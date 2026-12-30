@@ -66,11 +66,19 @@ test('Every project has a metric and the brief is a single local PDF page', () =
   const indicators = cards.map(body => body.match(/<p class="measure"><span>[^<]+<\/span>([^<]+)<\/p>/)[1]);
   assert.equal(new Set(indicators).size, 57);
   const brief = 'assets/Ferrari-' + (en ? 'EN' : 'PT') + '.pdf';
-  assert.ok(html.includes('href="' + brief + '" download'));
+  assert.ok(html.includes('href="' + brief + '" download="João Pedro Ferrari - ' + (en ? 'EN' : 'PT') + '.pdf"'));
   const pdf = fs.readFileSync(path.join(__dirname, '..', brief), 'latin1');
   assert.ok(pdf.startsWith('%PDF-'));
   assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
   for (const section of ['desk','messaging','order','roi']) {
     assert.ok(pdf.includes('https://ferrari19988.github.io/portfolio'+(en?'-en':'')+'/#'+section));
   }
+});
+
+test('Author name is consistent across both public and sharing views', () => {
+  const author = 'João Pedro Ferrari';
+  assert.ok(html.includes('<title>' + author + ' · '));
+  assert.ok(html.includes('property="og:title" content="' + author + ' · '));
+  assert.ok(html.includes('<span class="author">' + author + '</span>'));
+  assert.ok(html.includes('<p>' + author + ' · <a'));
 });
