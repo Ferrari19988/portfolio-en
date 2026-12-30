@@ -6,6 +6,12 @@ Browse 57 projects across eight areas. Filter by business area and technology, o
 
 The two interactive examples below are independent demonstrations with synthetic data. They do not establish sole authorship or production outcomes.
 
+## Business impact
+
+[One-page summary](assets/Ferrari-EN.pdf) · [ROI calculator](https://ferrari19988.github.io/portfolio-en/#roi)
+
+The 57 measurement suggestions are prospective. The order check and the inventory and finance examples use fictional inputs. The calculator models first-year ROI using setup and operating costs. The share of saved time that translates to spending reductions is adjustable. The figures are illustrative. Changing language reloads the sample inputs.
+
 ## Interactive demos
 
 | Demo | Business problem | Functionality |

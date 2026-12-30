@@ -108,7 +108,7 @@ test('Synthetic data disclosure is visible on the page', () => {
   assert.ok(html.includes('synthetic data') || html.includes('Synthetic data'));
   assert.ok(!html.includes('do zero'), 'sem claim de autoria');
   const idx = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-  assert.ok(idx.includes('Version 2.0.0'), 'versão 2.0.0 no rodapé');
+  assert.ok(idx.includes('Version 2.1.0'), 'versão 2.1.0 no rodapé');
   assert.ok(html.includes('not production systems or copies of the originals'));
 });
 

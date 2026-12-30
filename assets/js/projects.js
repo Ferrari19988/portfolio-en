@@ -67,6 +67,15 @@
   function restore() {
     const hash = location.hash;
     if (hash === '#conteudo') return;
+    if (hash === '#roi' || hash === '#catalog') {
+      if ($('painel-projects').hidden) activate('projects');
+      const target = $(hash.slice(1));
+      if (hash === '#roi') target.open = true;
+      else { clear(); limit = batch; display(); }
+      setLink(hash);
+      target.scrollIntoView({block:'start'});
+      return;
+    }
     const key = Object.keys(links).find(k => links[k] === hash);
     if (key && hash) { activate(key); return; }
     const index = cards.findIndex(card => '#' + card.id === hash);
@@ -85,6 +94,11 @@
     card.scrollIntoView({block:'center'});
     card.querySelector('summary').focus({preventScroll:true});
   }
+  $('roi').addEventListener('toggle', () => {
+    if ($('painel-projects').hidden) return;
+    if ($('roi').open && !location.hash) setLink('#roi');
+    if (!$('roi').open && location.hash === '#roi') setLink('');
+  });
   window.addEventListener('hashchange', restore);
   display();
   restore();
