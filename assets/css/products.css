@@ -11,34 +11,6 @@
 .messaging { --ink:#007061;--tint:#dff6ee;--dark:#074d44 }
 .showcase { text-decoration:none;color:inherit;background:white;border:1px solid var(--borda);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px #20375606;min-width:0;transition:box-shadow .2s,border-color .2s }
 .showcase:hover { border-color:var(--ink);box-shadow:0 9px 20px #1d365414 }
-.mock { display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:28px 36px 0;background:radial-gradient(ellipse at 95% 85%,#698cf7,transparent 75%),linear-gradient(140deg,#103483,#1756da) }
-.messaging .mock { background:radial-gradient(ellipse at 90% 10%,#0caa8c,transparent 80%),linear-gradient(120deg,#04433d,#16786a) }
-.mini-app { flex:1;min-width:0;max-width:440px;background:white;border-radius:13px 13px 0 0;box-shadow:0 0 0 5px #ffffff29,0 10px 18px #10244840;line-height:1.35;transition:transform .2s }
-@media(prefers-reduced-motion:no-preference){.showcase:hover .mini-app { transform:translateY(-4px) }}
-.window-top { display:flex;align-items:center;justify-content:space-between;padding:13px 17px;font-size:13px;border-bottom:1px solid #e9edf5 }
-.window-top em { background:var(--tint);color:var(--ink);border-radius:5px;font-style:normal;font-size:11px;padding:2px 5px }
-.window-top span { color:var(--ink);font-size:11px;font-weight:600 }
-.window-content { display:grid;grid-template-columns:1fr 1fr;height:157px;font-size:12px;overflow:hidden }
-.tiny-queue { padding:7px;min-width:0 }
-.tiny-queue div { padding:8px 6px;display:flex;gap:8px;align-items:center;border-radius:7px }
-.tiny-queue div:first-child { background:var(--tint) }
-.tiny-queue i,.face { font-style:normal;display:grid;place-items:center;border-radius:50%;background:#d6e5ff;color:#214fa1;width:24px;height:24px;flex-shrink:0;font-weight:650 }
-.tiny-queue div:nth-child(2) i,.inbox button:nth-child(2) .face { color:#6838a2;background:#eee3ff }
-.tiny-queue div:nth-child(3) i,.inbox button:nth-child(3) .face { color:#8e4023;background:#ffe7d2 }
-.tiny-queue b { min-width:0 }
-.tiny-queue small,.tiny-queue span { display:block;color:#546782;font-weight:450;overflow:hidden;white-space:nowrap;text-overflow:ellipsis }
-.tiny-queue span { margin-left:auto;font-size:10px }
-.tiny-thread,.tiny-message { padding:16px;background:#f6f8fc;border-left:1px solid #ebeff6 }
-.tiny-thread span,.tiny-message span { display:block;background:white;border-radius:0 9px 9px 9px;margin:9px 0 14px;padding:9px;box-shadow:0 2px 5px #1223420c }
-.tiny-thread small,.tiny-message small { color:var(--ink);font-weight:650;display:block;margin-bottom:4px }
-.tiny-thread b { color:var(--ink);font-size:11px }
-.tiny-audience { text-align:center;padding:14px 5px }
-.ring { width:82px;height:82px;margin:7px auto;border-radius:50%;background:conic-gradient(#09957c 55.55%,#e3eeeb 0);display:grid;place-items:center }
-.ring strong { background:white;border-radius:50%;display:grid;grid-template-columns:auto auto;gap:3px;place-content:center;align-items:baseline;width:65px;height:65px;font-size:21px }
-.ring small { font-size:12px;color:#5d6a7c }
-.tiny-audience span { color:#455872;font-size:11px }
-.tiny-message { background:#eff7f5 }
-.tiny-message span { margin-bottom:10px }
 .product-copy { flex:1;display:flex;flex-direction:column;padding:20px 25px 23px }
 .product-copy h2 { display:flex;align-items:center;gap:11px;font-size:26px;letter-spacing:-.75px;margin:0 }
 .product-copy i { display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--ink) }
@@ -71,12 +43,6 @@
 .pane h2 { font-size:18px;margin:0 0 16px;letter-spacing:-.4px }
 .pane h3 { font-size:14px;margin:21px 0 5px;color:#465c77 }
 .pane p { font-size:15px;margin:8px 0 16px }
-#queue { display:grid;gap:6px }
-#queue button { display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:3px 11px;align-items:center;text-align:left;border:1px solid transparent;padding:12px;color:#142944 }
-#queue small { font-weight:450;color:#465b79 }
-#queue .face { grid-row:1/3;width:34px;height:34px }
-#queue [aria-pressed=true] { background:var(--tint);border-color:#b6ccf9 }
-.bubble { width:fit-content;max-width:85%;background:#f2f5f8;padding:15px 18px;border-radius:0 16px 16px 16px }
 .recommend,.preview { background:var(--tint);border-radius:13px;padding:16px 18px;color:var(--dark) }
 .recommend strong,.preview strong { font-size:14px;color:var(--ink) }
 .recommend p { margin-bottom:0 }
@@ -102,11 +68,8 @@
 #demo-order { max-width:600px;margin:25px auto }
 #pack { box-shadow:0 7px 22px #14233d12;border:1px solid var(--borda) }
 @media(max-width:1000px){
+ .identity-sub { display:none }
  .intro { grid-template-columns:1.1fr 1fr }
- .mock { padding:22px 16px 0 }
- .tiny-queue span,.identity-sub { display:none }
- .window-content { font-size:11px }
- .tiny-message,.tiny-thread { padding:12px }
  .product-copy { padding:18px }
  .product-copy p { font-size:15px }
  .stats div { padding:14px }
@@ -120,9 +83,6 @@
  .tech-line { font-size:12px }
  .showcases { gap:16px }
  .product-copy h2 { font-size:23px }
- .window-content { height:145px }
- #queue { display:flex;overflow:auto;padding:4px }
- #queue button { flex:none;max-width:255px }
  .inbox { padding:12px }
  .inbox h2 { margin:0 0 3px 4px }
  .stats { grid-template-columns:1fr 1fr;gap:8px }
@@ -146,12 +106,6 @@
 }
 @media(max-width:650px){
  #demo-nav { margin-block:16px;gap:6px }
- .mock { padding-inline:14px }
- .window-top { padding:12px;font-size:12px }
- .tiny-queue div { gap:5px;padding:8px 3px }
- .tiny-thread,.tiny-message { padding:10px }
- .tiny-thread span,.tiny-message span { font-size:11px;padding:7px;margin:8px 0 }
- .tiny-queue span { display:none }
  .intro h1 { letter-spacing:-1.2px }
  .intro { margin-top:21px }
  .tech-line { font-size:11px }
@@ -173,15 +127,9 @@
  .identity { font-size:16px }
  .top-links #language { padding:6px }
  .top-links #language span { display:none }
- .tiny-queue i { display:none }
- .window-top { padding:10px 8px;font-size:10px }
- .tiny-message,.tiny-thread { padding:8px }
- .tiny-message small { font-size:9px }
- .window-content { height:164px }
  .messaging .stats div { padding:8px }
  .stats dt { overflow-wrap:anywhere }
 }
-
 .demo-page :is(h1,h2)[tabindex="-1"]:focus { outline:none }
 #roi { border:1px solid var(--borda);border-radius:15px;background:white;padding:16px 22px }
 .thread .buttons { margin-top:12px }

@@ -53,25 +53,67 @@
     return el;
   }
   const decisions = tickets.map(() => null);
-  let active = 0;
+  let active = 0, pending = false;
   const ticketLabels = {resolved:t('Resolvido','Resolved'), routed:t('Encaminhado','Escalated')};
+  const surnames = ['Moraes','Lima','Dias','Santos'];
+  const fullName = i => tickets[i].name + ' ' + surnames[i];
+  const initials = i => tickets[i].name[0] + surnames[i][0];
+  const status = i => ticketLabels[decisions[i]] || t('Em aberto','Open');
+  function report(show) {
+    $('deskWork').hidden = show;
+    $('deskReport').hidden = !show;
+    $('reportView').setAttribute('aria-pressed',String(show));
+    $('inboxView').setAttribute('aria-pressed',String(!show));
+  }
+  function selectTicket(i) {
+    active = i;
+    drawDesk();
+    queue[i].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
   const queue = tickets.map((ticket,i) => {
     const button = make('button','');
     button.type = 'button';
-    button.append(make('span',ticket.name[0],'face'),make('strong',ticket.subject),make('small',''));
-    button.onclick = () => { active = i; drawDesk(); };
+    button.append(make('span',initials(i),'initials tint'+i),make('strong',fullName(i)),
+      make('time','10:'+(48-i*6)),make('span',ticket.subject,'subject'),make('small',''));
+    button.onclick = () => selectTicket(i);
     $('queue').append(button);
     return button;
   });
   function drawDesk() {
     const stats = deskStats(decisions);
     for (const key of ['open','routed','resolved','rate']) $('desk-'+key).textContent = stats[key];
+    $('allTickets').setAttribute('aria-pressed',String(!pending));
+    $('pendingTickets').setAttribute('aria-pressed',String(pending));
+    $('deskCount').textContent = pending ? stats.open : queue.length;
+    $('queueEmpty').hidden = !pending || !!stats.open;
+    $('reportRows').replaceChildren();
     queue.forEach((button,i) => {
+      button.hidden = pending && !!decisions[i];
       button.setAttribute('aria-pressed',String(active === i));
-      button.lastChild.textContent = tickets[i].channel + ' · ' + (ticketLabels[decisions[i]] || t('Em aberto','Open'));
+      button.lastChild.replaceChildren(make('span',tickets[i].channel,'channel'), ' · '+status(i));
+      const row = make('button','');
+      row.append(make('span',initials(i),'initials tint'+i),make('strong',fullName(i)),
+        make('span',tickets[i].subject),make('small',status(i)+' →'));
+      row.onclick = () => { pending=false; report(false); selectTicket(i); queue[i].focus(); };
+      $('reportRows').append(row);
     });
     const ticket = tickets[active], done = decisions[active];
-    $('caseName').textContent = ticket.name + '   ·   ' + ticket.channel + '   /   #' + (2041 + active);
+    for (const id of ['chatFace','profileFace']) {
+      $(id).className = 'initials tint'+active;
+      $(id).textContent = initials(active);
+    }
+    $('caseName').textContent = $('profileName').textContent = fullName(active);
+    $('caseChannel').textContent = ticket.channel + '   ·   #' + (2041 + active);
+    $('chatStatus').textContent = status(active);
+    $('profileType').textContent = t('Cliente desde ','Customer since ') + (2023 + active);
+    $('protocol').textContent = '#' + (2041 + active);
+    $('contactChannel').textContent = ticket.channel;
+    $('priority').textContent = ticket.team ? t('Alta','High') : 'Normal';
+    $('priority').className = ticket.team ? 'urgent' : '';
+    $('deskTeam').textContent = done === 'routed' ? ticket.team || t('Supervisão','Supervision') : t('Atendimento','Support');
+    $('greeting').textContent = t('Oi, podem me ajudar?', 'Hi, can you help me?');
+    $('welcomeReply').textContent = t('Olá, '+ticket.name+'! Claro, como posso ajudar?', 'Hi '+ticket.name+'! Of course, what’s going on?');
+    ['greetingTime','agentTime','caseTime'].forEach((id,j) => $(id).textContent='10:'+(46-active*6+j));
     $('caseBody').textContent = ticket.message;
     $('reason').textContent = ticket.reason;
     const team = ticket.team || t('Supervisão','Supervision');
@@ -94,12 +136,19 @@
   $('routeTicket').onclick = () => record(tickets[active].team ? 'routed' : 'resolved');
   $('escalate').onclick = () => record('routed');
   $('nextTicket').onclick = () => {
-    active = decisions.findIndex(value => !value);
-    drawDesk();
-    queue[active].scrollIntoView({block:'nearest',inline:'nearest'});
-    $('routeTicket').focus({preventScroll:true});
+    selectTicket(decisions.findIndex(value => !value));
+    $('routeTicket').focus();
   };
-  $('deskReset').onclick = () => { decisions.fill(null); active = 0; drawDesk(); };
+  $('allTickets').onclick = () => { pending=false; drawDesk(); };
+  $('pendingTickets').onclick = () => {
+    pending=true;
+    const first = decisions.findIndex(value => !value);
+    selectTicket(decisions[active] && first !== -1 ? first : active);
+  };
+  $('inboxView').onclick = () => report(false);
+  $('reportView').onclick = () => report(true);
+  $('seeReport').onclick = () => { report(true); $('reportView').focus(); };
+  $('deskReset').onclick = () => { decisions.fill(null); pending=false; report(false); selectTicket(0); };
   drawDesk();
 
   const statuses = {ok:t('Elegível','Eligible'), out:t('Descadastro','Opted out'),
