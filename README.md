@@ -4,7 +4,11 @@
 
 Browse 57 projects across eight areas. Filter by business area and technology, open the contribution notes and share a specific entry using its number. Switching languages keeps the same project or demo open. Related editions are grouped, and client names and private links are omitted.
 
-The two interactive examples below are independent demonstrations with synthetic data. They do not establish sole authorship or production outcomes.
+The interactive examples are independent demonstrations with synthetic data. They do not establish sole authorship or production outcomes.
+
+[Desk](https://ferrari19988.github.io/portfolio-en/#desk) · [Messaging](https://ferrari19988.github.io/portfolio-en/#messaging) · [Orders](https://ferrari19988.github.io/portfolio-en/#order) · [Inventory](https://ferrari19988.github.io/portfolio-en/#inventory) · [Finance](https://ferrari19988.github.io/portfolio-en/#finance)
+
+Desk and Messaging simulate a support queue and campaign review. All data is fictional. All actions stay in the browser and no messages are sent.
 
 ## Business impact
 
@@ -52,7 +56,7 @@ See [Architecture decision](docs/ADR-001.md) and [Publication guide](docs/PUBLIS
 ## Repository structure
 
 ```text
-index.html                  Single-page app with tabs
+index.html                  Single-page app with direct demo links
 assets/css/styles.css       Styles without a framework
 assets/js/fix-*.js          Synthetic fixtures
 assets/js/logica-*.js       Pure business logic

@@ -4,66 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ferrari · Software, automation and applied AI</title>
-  <meta name="description" content="Explore 57 software projects. Review a purchase order, plan inventory, compare operating margins and model the return on automation.">
+  <meta name="description" content="Explore Desk and Messaging through interactive support, CRM and campaign demos. Browse Ferrari’s 57 software projects.">
   <meta property="og:title" content="Ferrari · Software, automation and applied AI">
-  <meta property="og:description" content="Explore 57 software projects. Review a purchase order, plan inventory, compare operating margins and model the return on automation.">
+  <meta property="og:description" content="Try Desk and Messaging and explore 57 software, AI and automation projects.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/products.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
 
   <header class="topo">
     <div class="topo-interno">
-      <div class="identity"><span class="monogram" aria-hidden="true">F</span> Ferrari <span class="identity-sub">Software portfolio</span></div>
+      <a class="identity" href="#home"><span class="monogram" aria-hidden="true">F</span> Ferrari <span class="identity-sub">Software portfolio</span></a>
       <div class="top-links">
-        <a class="profile" href="https://github.com/Ferrari19988" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#catalog">Projects</a>
+        <a href="#roi">ROI</a>
+        <a href="#about">About</a>
         <a class="brief" href="assets/Ferrari-EN.pdf" download>Summary PDF ↓</a>
         <a id="language" href="../portfolio/" hreflang="pt-BR" lang="pt-BR">Português <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
 
-  <nav class="abas" role="tablist" aria-label="Portfolio sections">
-    <button type="button" class="aba" id="aba-projects" role="tab" aria-selected="true" aria-controls="painel-projects">Projects</button>
-    <button type="button" class="aba" id="aba-inventario" role="tab" aria-selected="false" aria-controls="painel-inventario">Operational inventory</button>
-    <button type="button" class="aba" id="aba-financeiro" role="tab" aria-selected="false" aria-controls="painel-financeiro">Financial management</button>
-    <button type="button" class="aba" id="aba-sobre" role="tab" aria-selected="false" aria-controls="painel-sobre">About</button>
-  </nav>
 
   <main id="conteudo" class="conteudo">
-    <section id="painel-projects" role="tabpanel" aria-labelledby="aba-projects" tabindex="0">
-      <div class="catalog-hero">
-        <div class="hero-copy">
-          <div class="eyebrow">57 projects <span>/</span> 8 areas</div>
-          <h1>Automation and AI for operations</h1>
-          <p>I build software for teams that review orders, plan inventory and close the books. My work spans ERP integrations and the rules that determine when a person needs to step in.</p>
-          <div class="stack">Python &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; PostgreSQL</div>
-          <div class="hero-links"><a class="primary" href="#roi">Model ROI ↗</a><a href="#catalog">Browse all 57 projects ↓</a></div>
-        </div>
-        <div id="pack" data-match="false">
-          <div class="pack-title"><span>AI pilot · <a href="#p03">#03</a></span><span>Sample data</span></div>
-          <h2>Would you approve this order?</h2>
-          <p>The order specifies 12 pairs per pack. The original lists 3 pairs in size 37. Check the extracted quantities before submitting to the ERP.</p>
-          <div id="sizes" role="group" aria-label="Pairs per shoe size"><div><small>34</small><b>1</b></div><div><small>35</small><b>2</b></div><div><small>36</small><b>3</b></div><div><small>37</small><b id="sizeCount">2</b></div><div><small>38</small><b>2</b></div><div><small>39</small><b>1</b></div></div>
-          <div class="verdict" role="status"><strong><span id="observed">11</span> / 12</strong><span id="decision"></span></div>
-          <button type="button" id="correct">Correct to 3 pairs</button>
+    <section id="painel-projects">
+      <div class="intro">
+        <div><div class="kicker">57 projects <span>/</span> 8 areas</div>
+        <h1>Software for support and sales</h1></div>
+        <div><p>I build automations that connect AI, CRM and operations. Try two workflows from my work with sample data.</p>
+          <div class="tech-line">Python &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; PostgreSQL</div>
         </div>
       </div>
-      <div class="proofs">
-        <article>
-          <div class="case-meta">Inventory · demo <a href="#p01">#01</a></div>
-          <h2>350 items across 32 labor hours</h2>
-          <p>I modeled workload by area and day. Six sample requests add up to two days of work for two people on eight-hour shifts. Test what happens when a plan exceeds capacity.</p>
-          <button type="button" data-go="inventario">Plan a stock count →</button>
-        </article>
-        <article>
-          <div class="case-meta">Finance · demo <a href="#p02">#02</a></div>
-          <h2>8.1% or 15.8% operating margin?</h2>
-          <p>I built navigation between income and cash flow reports. Compare two fictional scenarios and trace the BRL 36,300 difference in operating profit back to net revenue, costs and expenses.</p>
-          <button type="button" data-go="financeiro">Compare scenarios →</button>
-        </article>
+      <div class="showcases">
+        <a class="showcase desk" href="#desk">
+          <div class="mock" aria-hidden="true"><div class="mini-app"><div class="window-top"><strong>Inbox <em>4</em></strong><span>● &nbsp;Demo</span></div>
+            <div class="window-content"><div class="tiny-queue"><div><i>L</i><b>Lia<small>Duplicate charge</small></b><span>WhatsApp</span></div><div><i>T</i><b>Tom<small>Invoice copy</small></b><span>Email</span></div><div><i>E</i><b>Eva<small>Cancel membership</small></b><span>Chat</span></div></div>
+            <div class="tiny-thread"><strong>Lia</strong><span>Was I charged twice?</span><small>AI suggestion</small><b>Escalate to billing ↗</b></div></div></div></div>
+          <div class="product-copy"><h2><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v4a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2zM21 12h-4v5h4M11 20h2"/></svg></i>Desk</h2><p>Take over the support queue. Review AI suggestions and track first-contact resolution.</p><span>Try demo <b aria-hidden="true">→</b></span></div>
+        </a>
+        <a class="showcase messaging" href="#messaging">
+          <div class="mock" aria-hidden="true"><div class="mini-app"><div class="window-top"><strong>Campaign · WhatsApp</strong><span>● &nbsp;Draft</span></div>
+            <div class="window-content"><div class="tiny-audience"><b>CRM audience</b><div class="ring"><strong>5<small> / 9</small></strong></div><span>Eligible contacts</span></div>
+            <div class="tiny-message"><strong>Preview</strong><span>Hi Ana! Interested in our free workshop on Thursday?</span><small>4 records excluded</small></div></div></div></div>
+          <div class="product-copy"><h2><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7zM11 14 21 3"/></svg></i>Messaging</h2><p>Build a WhatsApp campaign. Select a CRM audience and see who is eligible to receive the message.</p><span>Try demo <b aria-hidden="true">→</b></span></div>
+        </a>
       </div>
       <details id="roi">
         <summary><span>How much could automation save?</span><span>ROI calculator</span></summary>
@@ -113,6 +100,7 @@
           <p>How do you assign stock counts without exceeding daily capacity? The dashboard groups work into blocks, flags overload and tracks each request.</p>
           <p class="measure"><span>What to measure</span>Daily workload above capacity in hours</p>
           <div class="tags"><span>JavaScript</span><span>PostgreSQL</span><span>TypeScript</span></div>
+          <a class="project-demo" href="#inventory">Demo · Plan a stock count →</a>
           <details><summary>Contribution</summary><p>Block scheduling, capacity alerts and database setup for deployment.</p></details>
         </article>
         <article class="project" id="p02" data-area="finance" data-tech="HTML,Python">
@@ -121,6 +109,7 @@
           <p>Teams can drill down from an income statement to individual business units and compare the effect on cash flow.</p>
           <p class="measure"><span>What to measure</span>Hours to close and reconcile each business unit</p>
           <div class="tags"><span>HTML</span><span>Python</span></div>
+          <a class="project-demo" href="#finance">Demo · Compare scenarios →</a>
           <details><summary>Contribution</summary><p>Financial report navigation, deep links and deployment configuration.</p></details>
         </article>
         <article class="project" id="p03" data-area="ai" data-tech="Python,JavaScript,PostgreSQL">
@@ -129,6 +118,7 @@
           <p>Footwear orders arrive by email. The review desk shows the PDF alongside extracted fields and checks quantities by size before approval.</p>
           <p class="measure"><span>What to measure</span>Review minutes per approved order</p>
           <div class="tags"><span>Python</span><span>JavaScript</span><span>PostgreSQL</span></div>
+          <a class="project-demo" href="#order">Demo · Review an order →</a>
           <details><summary>Contribution</summary><p>I connected PDF, XLSX and CSV parsing to size checks and human approval before ERP submission. The pilot passed 47 application tests and 11 API tests with test data.</p></details>
         </article>
         <article class="project" id="p04" data-area="operations" data-tech="Python,JavaScript,HTML">
@@ -329,6 +319,7 @@
           <p>The service desk routes requests to specialists and helps teams spot when a conversation needs a human handoff.</p>
           <p class="measure"><span>What to measure</span>Tickets routed correctly on the first attempt</p>
           <div class="tags"><span>Python</span><span>TypeScript</span></div>
+          <a class="project-demo" href="#desk">Demo · Desk →</a>
           <details><summary>Contribution</summary><p>Cancellation handling rules, specialist configuration and support analytics.</p></details>
         </article>
         <article class="project" id="p29" data-area="support" data-tech="TypeScript,PostgreSQL">
@@ -337,6 +328,7 @@
           <p>Support leads monitor conversations and track the share of issues resolved on first contact over time.</p>
           <p class="measure"><span>What to measure</span>First-contact resolution rate</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
+          <a class="project-demo" href="#desk">Demo · Desk →</a>
           <details><summary>Contribution</summary><p>First-contact resolution trend chart, configuration updates and dashboard edition synchronization.</p></details>
         </article>
         <article class="project" id="p30" data-area="support" data-tech="TypeScript,PostgreSQL">
@@ -433,6 +425,7 @@
           <p>Support and marketing teams organize contacts, senders and WhatsApp campaigns using CRM data.</p>
           <p class="measure"><span>What to measure</span>Messages sent from the wrong account</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
+          <a class="project-demo" href="#messaging">Demo · Messaging →</a>
           <details><summary>Contribution</summary><p>Sender selection, profile continuity after session renewal and administrative controls.</p></details>
         </article>
         <article class="project" id="p42" data-area="ai" data-tech="TypeScript,PostgreSQL">
@@ -457,6 +450,7 @@
           <p>Operators select audiences by tag, resume drafts and exclude contacts who opted out of future campaigns.</p>
           <p class="measure"><span>What to measure</span>Messages sent after an opt-out</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
+          <a class="project-demo" href="#messaging">Demo · Messaging →</a>
           <details><summary>Contribution</summary><p>Transactional contact imports, audience filtering and opt-out handling.</p></details>
         </article>
         <article class="project" id="p45" data-area="ai" data-tech="TypeScript,PostgreSQL">
@@ -567,11 +561,85 @@
       <div class="more-wrap"><button type="button" id="more" hidden>Show more</button></div>
     </section>
 
+    <div id="demo-nav" hidden>
+      <a href="#home" id="returnDemo">← Back to portfolio</a>
+      <span>Interactive demo · Sample data</span>
+    </div>
+    <section id="demo-desk" class="demo-page desk" hidden>
+      <div class="demo-head"><div><h1>Desk</h1><p>Pick a ticket, review the suggestion and decide whether to apply it. All replies are simulated.</p></div>
+        <button type="button" id="deskReset">Reset demo</button></div>
+      <dl class="stats"><div><dt>Open</dt><dd id="desk-open"></dd></div><div><dt>Resolved</dt><dd id="desk-resolved"></dd></div><div><dt>Escalated</dt><dd id="desk-routed"></dd></div><div><dt>First-contact resolution</dt><dd id="desk-rate"></dd></div></dl>
+      <div class="workspace">
+        <div class="pane inbox"><h2>Inbox</h2><div id="queue"></div></div>
+        <div class="pane thread">
+          <h2 id="caseName"></h2>
+          <p id="caseBody" class="bubble"></p>
+          <div class="recommend"><strong>✦ AI triage</strong><p id="reason"></p></div>
+          <h3 id="replyLabel"></h3><p id="response"></p>
+          <p id="outcome" role="status"></p>
+          <div class="buttons">
+            <button class="cta" id="routeTicket" type="button"></button>
+            <button type="button" id="escalate" hidden>Request human review</button>
+          </div>
+          <button class="cta" id="nextTicket" type="button" hidden>Next ticket →</button>
+        </div>
+      </div>
+      <div class="context">
+        <p><strong>Measurement</strong> In this simulation, the rate divides first-contact resolutions by all handled tickets, including escalations.</p>
+        <p><strong>My contribution</strong> I worked on triage rules, specialist configuration and resolution metrics. <a href="#p28">#28</a> · <a href="#p29">#29</a></p>
+      </div>
+    </section>
+    <section id="demo-messaging" class="demo-page messaging" hidden>
+      <div class="demo-head"><div><h1>Messaging</h1><p>Set up a campaign and review the audience before simulating delivery. No messages leave the browser.</p></div>
+        <button type="button" id="messagingReset">Reset demo</button></div>
+      <dl class="stats"><div><dt>CRM records</dt><dd id="records"></dd></div><div><dt>Eligible contacts</dt><dd id="allowed"></dd></div><div><dt>Excluded records</dt><dd id="blocked"></dd></div></dl>
+      <div class="workspace">
+        <div class="pane audience-pane">
+          <h2>CRM audience</h2>
+          <label>Segment<select id="segment">
+            <option value="all">All contacts</option><option value="clients">Customers</option><option value="leads">Leads</option>
+          </select></label>
+          <div class="audience-scroll" tabindex="0" role="region" aria-label="Contact list"><table>
+          <thead><tr><th>Contact</th><th>Status</th></tr></thead><tbody id="audience"></tbody></table></div>
+        </div>
+        <div class="pane editor">
+          <h2>WhatsApp campaign</h2>
+          <div class="selectors">
+            <label>Sender<select id="sender"><option>Sales team</option><option>Customer success</option></select></label>
+            <label>Message template<select id="template"><option value="event">Workshop invite</option><option value="catalog">New catalog</option></select></label>
+          </div>
+          <h3>Personalized preview</h3>
+          <div class="preview"><div><strong id="fromAccount"></strong><p id="previewText"></p><small>Reply STOP to unsubscribe.</small></div></div>
+          <p id="delivery" role="status"></p>
+          <div class="buttons">
+            <button type="button" class="cta" id="review">Review campaign</button>
+            <button type="button" class="cta" id="simulate" hidden>Simulate delivery</button>
+            <button type="button" id="edit" hidden>Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="context">
+        <p><strong>Delivery rule</strong> The preview includes one message per consenting contact. Duplicates, opt-outs and records without consent are excluded.</p>
+        <p><strong>My contribution</strong> I worked on sender selection, audience filters and opt-out handling. <a href="#p41">#41</a> · <a href="#p44">#44</a></p>
+      </div>
+    </section>
+    <section id="demo-order" class="demo-page" hidden>
+        <div id="pack" data-match="false">
+          <div class="pack-title"><span>AI pilot · <a href="#p03">#03</a></span><span>Sample data</span></div>
+          <h2>Would you approve this order?</h2>
+          <p>The order specifies 12 pairs per pack. The original lists 3 pairs in size 37. Check the extracted quantities before submitting to the ERP.</p>
+          <div id="sizes" role="group" aria-label="Pairs per shoe size"><div><small>34</small><b>1</b></div><div><small>35</small><b>2</b></div><div><small>36</small><b>3</b></div><div><small>37</small><b id="sizeCount">2</b></div><div><small>38</small><b>2</b></div><div><small>39</small><b>1</b></div></div>
+          <div class="verdict" role="status"><strong><span id="observed">11</span> / 12</strong><span id="decision"></span></div>
+          <button type="button" id="correct">Correct to 3 pairs</button>
+        </div>
+
+      <div class="context"><p>The size check is one step in the order processing pilot. A person reviews the order before it reaches the ERP. <a href="#p03">#03</a></p><p><a href="#roi">Model the ROI of order review →</a></p></div>
+    </section>
     <p class="aviso" role="note" hidden>Independent demonstrations with synthetic data. These are not production systems or copies of the originals.</p>
 
-    <section id="painel-inventario" role="tabpanel" aria-labelledby="aba-inventario" tabindex="0" hidden>
+    <section id="painel-inventario" class="demo-page" hidden>
       <h2>Operational inventory</h2>
-      <p class="descricao">Planning fictional inventory requests: workload and capacity by block, checklists, and guarded status transitions. The event log is stored only in memory on this page.</p>
+      <p class="descricao">Schedule six requests covering 350 items and 32 labor hours. Check each area against the 16-hour daily capacity and complete the checklists to advance.</p>
 
       <div class="barra-filtros">
         <label for="inv-bloco">Block</label>
@@ -594,9 +662,9 @@
       </div>
     </section>
 
-    <section id="painel-financeiro" role="tabpanel" aria-labelledby="aba-financeiro" tabindex="0" hidden>
+    <section id="painel-financeiro" class="demo-page" hidden>
       <h2>Financial management</h2>
-      <p class="descricao">Hierarchical profit and loss statement and cash flow for fictional scenarios and business units, with arithmetic reconciliation displayed alongside totals.</p>
+      <p class="descricao">Compare the 8.1% and 15.8% operating margins in two sample scenarios. Explore the income statement to explain the BRL 36,300 difference in operating profit and check cash flow by unit.</p>
 
       <div class="barra-filtros">
         <label for="fin-cenario">Scenario</label>
@@ -613,7 +681,7 @@
       </div>
     </section>
 
-    <section id="painel-sobre" role="tabpanel" aria-labelledby="aba-sobre" tabindex="0" hidden>
+    <section id="painel-sobre" class="demo-page" hidden>
       <h2>About</h2>
       <p>I work on operations software, integrations and AI automation. Each entry describes my contribution or the scope of a collaborative project. The proposed metrics show how to evaluate the work.</p>
       <p>Descriptions protect client identities. The inventory and finance demos use fictional data. The site runs in the browser without registration, tracking or personal data storage.</p>
@@ -623,7 +691,7 @@
 
   <footer class="rodape">
     <p>Ferrari · <a href="https://github.com/Ferrari19988" rel="noopener noreferrer">github.com/Ferrari19988</a></p>
-    <p class="rodape-nota">Version 2.1.0 · Synthetic demo data · No data collection</p>
+    <p class="rodape-nota">Version 2.2.0 · Synthetic demo data · No data collection</p>
   </footer>
 
   <script src="assets/js/fix-inventario.js"></script>
@@ -632,6 +700,7 @@
   <script src="assets/js/logica-financeiro.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/impact.js"></script>
+  <script src="assets/js/products.js"></script>
   <script src="assets/js/projects.js"></script>
 </body>
 </html>

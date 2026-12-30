@@ -108,7 +108,7 @@ test('Synthetic data disclosure is visible on the page', () => {
   assert.ok(html.includes('synthetic data') || html.includes('Synthetic data'));
   assert.ok(!html.includes('do zero'), 'sem claim de autoria');
   const idx = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-  assert.ok(idx.includes('Version 2.1.0'), 'versão 2.1.0 no rodapé');
+  assert.ok(idx.includes('Version 2.2.0'), 'versão 2.2.0 no rodapé');
   assert.ok(html.includes('not production systems or copies of the originals'));
 });
 
@@ -125,7 +125,10 @@ test('Project catalog has matching stable links, filters and translated content'
     assert.match(body, /<details><summary>[^<]+<\/summary><p>[^<]+<\/p><\/details>/);
   });
   assert.ok(html.includes('id="language" href="../portfolio/"'));
-  assert.ok(html.includes('id="aba-projects" role="tab" aria-selected="true"'));
-  assert.equal((html.match(/aria-selected="true"/g) || []).length, 1);
+  assert.doesNotMatch(html, /role="tab(list|panel)?"/);
+  for (const anchor of ['desk','messaging','order','inventory','finance']) {
+    assert.ok(html.includes('href="#' + anchor + '"'));
+  }
+  assert.equal((html.match(/class="showcase /g) || []).length, 2);
   assert.ok(!/\.innerHTML|insertAdjacentHTML|document\.write/.test(js));
 });

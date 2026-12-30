@@ -45,46 +45,57 @@
     if (next) next.querySelector('summary').focus();
   });
 
-  const links = { projects: '', inventario: '#inventory', financeiro: '#finance', sobre: '#about' };
-  function sync() {
-    const active = document.querySelector('.aba[aria-selected="true"]').id.slice(4);
-    setLink(links[active]);
-  }
-  document.querySelector('.abas').addEventListener('click', sync);
-  document.querySelector('.abas').addEventListener('keydown', event => {
-    if (event.defaultPrevented) sync();
-  });
-  function activate(key) {
-    $('aba-' + key).click();
-    $('aba-' + key).focus({preventScroll: true});
-  }
-  document.querySelectorAll('[data-go]').forEach(button => {
-    button.addEventListener('click', () => {
-      activate(button.dataset.go);
-      document.querySelector('.abas').scrollIntoView();
-    });
+  const pages = new Map([
+    ['#desk','demo-desk'], ['#messaging','demo-messaging'], ['#order','demo-order'],
+    ['#inventory','painel-inventario'], ['#finance','painel-financeiro'], ['#about','painel-sobre']
+  ]);
+  const title = document.title;
+  const main = $('painel-projects');
+  let originLink;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && pages.has(link.hash) && !event.ctrlKey && !event.metaKey) originLink = link;
   });
   function restore() {
     const hash = location.hash;
     if (hash === '#conteudo') return;
+    const page = pages.get(hash);
+    const returning = main.hidden;
+    main.hidden = !!page;
+    for (const id of pages.values()) $(id).hidden = id !== page;
+    $('demo-nav').hidden = !page;
+    $('demo-nav').querySelector('span').hidden = hash === '#about';
+    document.querySelector('.aviso').hidden = !['#inventory','#finance'].includes(hash);
+    setLink(hash);
+    document.title = title;
+    if (page) {
+      const heading = $(page).querySelector('h1, h2');
+      document.title = heading.textContent + ' · Ferrari';
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      window.scrollTo(0,0);
+      return;
+    }
+    if (hash === '#home' && returning && originLink && originLink.offsetWidth) {
+      originLink.focus({preventScroll:true});
+      originLink.scrollIntoView({block:'center'});
+      originLink = null;
+      return;
+    }
     if (hash === '#roi' || hash === '#catalog') {
-      if ($('painel-projects').hidden) activate('projects');
       const target = $(hash.slice(1));
       if (hash === '#roi') target.open = true;
       else { clear(); limit = batch; display(); }
-      setLink(hash);
       target.scrollIntoView({block:'start'});
       return;
     }
-    const key = Object.keys(links).find(k => links[k] === hash);
-    if (key && hash) { activate(key); return; }
+
     const index = cards.findIndex(card => '#' + card.id === hash);
     if (index < 0) {
-      if (!$('painel-projects').hidden) display();
-      else activate('projects');
+      display();
+      window.scrollTo(0,0);
       return;
     }
-    if ($('painel-projects').hidden) activate('projects');
     clear();
     limit = batch * (Math.floor(index / batch) + 1);
     display();
@@ -96,7 +107,7 @@
   }
   $('roi').addEventListener('toggle', () => {
     if ($('painel-projects').hidden) return;
-    if ($('roi').open && !location.hash) setLink('#roi');
+    if ($('roi').open && ['', '#home','#catalog'].includes(location.hash)) setLink('#roi');
     if (!$('roi').open && location.hash === '#roi') setLink('');
   });
   window.addEventListener('hashchange', restore);
