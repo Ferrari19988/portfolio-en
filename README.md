@@ -1,4 +1,4 @@
-# Ferrari | Software and operations portfolio
+# João Pedro Ferrari | Software and operations portfolio
 
 [Open the portfolio](https://ferrari19988.github.io/portfolio-en/) · [Português](https://ferrari19988.github.io/portfolio/)
 
