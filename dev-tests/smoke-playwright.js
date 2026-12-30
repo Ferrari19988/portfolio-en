@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 
 (async () => {
-  const base = 'http://localhost:8000';
+  const base = process.argv[2] || 'http://localhost:8000';
   const erros = [];
   const resultados = [];
   function check(nome, ok, detalhe) {
@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
   }
 
   async function rodar(rotulo, viewport, isMobile, hasTouch) {
-    const browser = await chromium.launch();
+    const browser = await chromium.launch(process.argv[3] ? {channel: process.argv[3]} : {});
     const contexto = await browser.newContext({ viewport, isMobile, hasTouch });
     const pagina = await contexto.newPage();
     const reqs = [];
@@ -31,6 +31,20 @@ const { chromium } = require('playwright');
     }));
     check(`${rotulo}: sem overflow horizontal do documento (${doc.sw}<=${doc.cw})`,
       doc.sw <= doc.cw + 1);
+
+    check(rotulo + ' catalog', await pagina.locator('.project:visible').count() === 9);
+    await pagina.selectOption('#area', 'engineering');
+    check(rotulo + ' area', await pagina.locator('.project:visible').count() === 2);
+    await pagina.selectOption('#tech', 'Python');
+    check(rotulo + ' filters', await pagina.isVisible('#empty'));
+    await pagina.click('#clear');
+    await pagina.click('#more');
+    check(rotulo + ' more', await pagina.locator('.project:visible').count() === 18);
+    await pagina.click('#p15 a');
+    await pagina.waitForSelector('#p15 details p');
+    check(rotulo + ' language', (await pagina.getAttribute('#language','href')).endsWith('#p15'));
+    await pagina.click('[data-go="inventario"]');
+    await pagina.waitForSelector('#painel-inventario');
 
     // inventário: filtros
     const antes = await pagina.locator('#inv-solicitacoes tbody tr').count();
@@ -90,7 +104,7 @@ const { chromium } = require('playwright');
     await pagina.keyboard.press('End');
     check(`${rotulo}: End vai à última aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-sobre'));
     await pagina.keyboard.press('Home');
-    check(`${rotulo}: Home volta à primeira aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-inventario'));
+    check(`${rotulo}: Home volta à primeira aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-projects'));
 
     // colunas alcançáveis via rolagem interna (fluxo tem 5 colunas)
     await pagina.click('#aba-financeiro');

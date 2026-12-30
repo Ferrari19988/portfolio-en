@@ -1,10 +1,12 @@
 # Ferrari | Software and operations portfolio
 
-**English edition** of the original portfolio, featuring two interactive independent demonstrations that use exclusively synthetic data.
+[Open the portfolio](https://ferrari19988.github.io/portfolio-en/) · [Português](https://ferrari19988.github.io/portfolio/)
 
-> These demonstrations are not production systems or copies of the originals. They do not establish authorship of the source projects. Involvement and outcomes of the source projects will be detailed after validation.
+Browse 57 projects across eight areas. Filter by business area and technology, open the contribution notes and share a specific entry using its number. Switching languages keeps the same project or demo open. Related editions are grouped, and client names and private links are omitted.
 
-## Projects
+The two interactive examples below are independent demonstrations with synthetic data. They do not establish sole authorship or production outcomes.
+
+## Interactive demos
 
 | Demo | Business problem | Functionality |
 | --- | --- | --- |
@@ -67,4 +69,4 @@ docs/                       Architecture and publication documentation
 - GitHub Pages availability is subject to the account plan and service limits.
 - No licence has been specified; absence of a licence does not authorise code reuse.
 
-Version 1.0.2 — translated English edition. Internal code identifiers are preserved to avoid changing behaviour.
+Version 2.0.0 adds the bilingual project catalog. To test the language switch locally, serve both repositories from their shared parent directory using the names portfolio and portfolio-en.

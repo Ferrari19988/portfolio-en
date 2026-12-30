@@ -36,11 +36,13 @@
 
   /* ---------- tabs ---------- */
   var abas = [
+    { botao: 'aba-projects', painel: 'painel-projects' },
     { botao: 'aba-inventario', painel: 'painel-inventario' },
     { botao: 'aba-financeiro', painel: 'painel-financeiro' },
     { botao: 'aba-sobre', painel: 'painel-sobre' }
   ];
   function selecionarAba(idBotao) {
+    document.querySelector('.aviso').hidden = !['aba-inventario', 'aba-financeiro'].includes(idBotao);
     abas.forEach(function (a) {
       var ativo = a.botao === idBotao;
       document.getElementById(a.botao).setAttribute('aria-selected', ativo ? 'true' : 'false');
