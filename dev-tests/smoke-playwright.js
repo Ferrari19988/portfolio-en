@@ -1,0 +1,121 @@
+/* Smoke de navegador (somente dev). Requisitos: playwright instalado em dev-tests
+   (npm install && npx playwright install chromium) e site servido em localhost:8000. */
+const { chromium } = require('playwright');
+
+(async () => {
+  const base = 'http://localhost:8000';
+  const erros = [];
+  const resultados = [];
+  function check(nome, ok, detalhe) {
+    resultados.push({ nome, ok, detalhe: detalhe || '' });
+    if (!ok) erros.push(nome + ' ' + (detalhe || ''));
+  }
+
+  async function rodar(rotulo, viewport, isMobile, hasTouch) {
+    const browser = await chromium.launch();
+    const contexto = await browser.newContext({ viewport, isMobile, hasTouch });
+    const pagina = await contexto.newPage();
+    const reqs = [];
+    pagina.on('console', m => { if (m.type() === 'error') erros.push(`${rotulo}: console: ${m.text()}`); });
+    pagina.on('pageerror', e => erros.push(`${rotulo}: pageerror: ${e.message}`));
+    pagina.on('request', r => reqs.push(r.url()));
+    await pagina.goto(base, { waitUntil: 'networkidle' });
+
+    const csp = await pagina.evaluate(() => document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || '');
+    check(`${rotulo}: CSP sem unsafe-inline e connect-src none`, csp.includes("connect-src 'none'") && !csp.includes('unsafe-inline'));
+
+    // overflow do documento em nenhuma direção
+    // overflow relevante é o horizontal: conteúdo mais largo que a viewport
+    const doc = await pagina.evaluate(() => ({
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth
+    }));
+    check(`${rotulo}: sem overflow horizontal do documento (${doc.sw}<=${doc.cw})`,
+      doc.sw <= doc.cw + 1);
+
+    // inventário: filtros
+    const antes = await pagina.locator('#inv-solicitacoes tbody tr').count();
+    await pagina.selectOption('#inv-bloco', 'B1');
+    check(`${rotulo}: filtro bloco reduz linhas`, await pagina.locator('#inv-solicitacoes tbody tr').count() === 2);
+    await pagina.click('#inv-reset');
+    check(`${rotulo}: reset restaura linhas`, await pagina.locator('#inv-solicitacoes tbody tr').count() === antes);
+
+    // guarda: S-006 sem janela não planeja
+    await pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-006' }).getByRole('button', { name: 'Mark as planned' }).click();
+    check(`${rotulo}: guarda bloqueia S-006 sem janela`,
+      /Planned day/.test(await pagina.locator('.erro-guarda').first().textContent().catch(() => '') || ''));
+
+    // conclusão + checkbox terminal desabilitado + histórico da demo
+    const l1 = pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-001' });
+    await l1.getByRole('button', { name: 'Mark as planned' }).click();
+    await pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-001' }).getByRole('button', { name: 'Mark as in progress' }).click();
+    const caixas = pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-001' }).getByRole('checkbox');
+    for (let i = 0; i < await caixas.count(); i++) await caixas.nth(i).check();
+    await pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-001' }).getByRole('button', { name: 'Mark as completed' }).click();
+    const l1c = pagina.locator('#inv-solicitacoes tbody tr', { hasText: 'S-001' });
+    check(`${rotulo}: S-001 concluída após checklist`, (await l1c.locator('.selo').first().textContent()).includes('Completed'));
+    check(`${rotulo}: checkbox terminal desabilitado após concluir`, await l1c.getByRole('checkbox').first().isDisabled());
+
+    // reset limpa histórico do inventário e preserva o do financeiro
+    await pagina.click('#aba-financeiro');
+    check(`${rotulo}: aba financeira visível`, await pagina.locator('#painel-financeiro').isVisible());
+
+    // financeiro: sem total-raiz, margem em percentual
+    const dreTxt = await pagina.locator('#fin-dre').textContent();
+    check(`${rotulo}: sem total-raiz heterogêneo (796,500 ausente)`, !dreTxt.includes('796,500'));
+    check(`${rotulo}: raiz sem linha de total (só grupos)`, !(await pagina.locator('#fin-dre tr.total').count() > 1));
+    const margem = await pagina.locator('#fin-dre tr', { hasText: 'Operating margin' }).locator('td').nth(1).textContent();
+    check(`${rotulo}: margem em percentage en-GB (${margem.trim()})`, /\.\d\s?%/.test(margem) && !margem.includes('R$'));
+    const conc = await pagina.locator('#fin-conciliacao').textContent();
+    check(`${rotulo}: reconciliação consistente exibida`, (conc.match(/consistent/g) || []).length === 2);
+
+    // eventos financeiros registrados; reset do financeiro limpa os dele e preserva inventário
+    await pagina.selectOption('#fin-cenario', 'otimizado');
+    check(`${rotulo}: cenário muda resultado`, (await pagina.locator('#fin-dre tr.total td').nth(1).textContent()) !== 'R$\u00a033,500.00');
+    await pagina.click('#fin-reset');
+    const evFinDepois = await pagina.locator('#inv-eventos').textContent();
+    check(`${rotulo}: reset financeiro limpa histórico do financeiro`, !evFinDepois.includes('Financial scenario: Optimised scenario (fictional)'));
+    // reset do inventário preserva eventos do financeiro
+    await pagina.click('#aba-inventario');
+    await pagina.click('#inv-reset');
+    const evTxt = await pagina.locator('#inv-eventos').textContent();
+    check(`${rotulo}: reset do inventário limpa histórico do inventário`, !evTxt.includes('checklist]') && !evTxt.includes('Block: B1'));
+    check(`${rotulo}: reset do inventário preserva eventos do financeiro`, evTxt.includes('Finance: state reset'));
+
+    // teclado na tablist
+    await pagina.focus('#aba-inventario');
+    await pagina.keyboard.press('ArrowRight');
+    check(`${rotulo}: ArrowRight move seleção e foco`,
+      (await pagina.locator('#aba-financeiro').getAttribute('aria-selected')) === 'true'
+      && await pagina.evaluate(() => document.activeElement.id === 'aba-financeiro'));
+    await pagina.keyboard.press('End');
+    check(`${rotulo}: End vai à última aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-sobre'));
+    await pagina.keyboard.press('Home');
+    check(`${rotulo}: Home volta à primeira aba`, await pagina.evaluate(() => document.activeElement.id === 'aba-inventario'));
+
+    // colunas alcançáveis via rolagem interna (fluxo tem 5 colunas)
+    await pagina.click('#aba-financeiro');
+    const alcancavel = await pagina.evaluate(() => {
+      const c = document.querySelector('#fin-fluxo');
+      c.scrollLeft = c.scrollWidth; // rola ao máximo
+      const tabela = c.querySelector('table');
+      const ultima = tabela.rows[tabela.rows.length - 1].cells[tabela.rows[0].cells.length - 1];
+      const rC = c.getBoundingClientRect(), rU = ultima.getBoundingClientRect();
+      return rU.left < rC.right - 8 && rU.right > rC.left + 8;
+    });
+    check(`${rotulo}: todas as colunas do fluxo alcançáveis via scroll interno`, alcancavel);
+
+    const externas = reqs.filter(u => !u.startsWith(base));
+    check(`${rotulo}: sem requisições externas (${reqs.length} no total)`, externas.length === 0);
+
+    await pagina.screenshot({ path: `smoke-${rotulo}.png`, fullPage: true });
+    await browser.close();
+  }
+
+  await rodar('desktop', { width: 1280, height: 800 }, false, false);
+  await rodar('mobile', { width: 390, height: 844 }, true, true);
+
+  console.log('=== RESULTADOS ===');
+  resultados.forEach(r => console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.nome} ${r.detalhe}`));
+  console.log(`=== RESUMO: ${resultados.filter(r => r.ok).length}/${resultados.length} OK; erros console/página: ${erros.length === 0 ? 'nenhum' : erros.join(' | ')} ===`);
+  process.exit(resultados.every(r => r.ok) && erros.length === 0 ? 0 : 1);
+})();

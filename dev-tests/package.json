@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-smoke-dev",
+  "private": true,
+  "description": "Development only: Playwright browser smoke tests. Not a runtime dependency and not run in CI.",
+  "scripts": {
+    "smoke": "node smoke-playwright.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
