@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ferrari · Portfolio</title>
-  <meta name="description" content="Software projects for operations, finance and customer service. Explore the work and try two interactive demos in your browser.">
+  <title>Ferrari · Software, automation and applied AI</title>
+  <meta name="description" content="Explore 57 software projects. Review a purchase order, plan inventory, compare operating margins and model the return on automation.">
+  <meta property="og:title" content="Ferrari · Software, automation and applied AI">
+  <meta property="og:description" content="Explore 57 software projects. Review a purchase order, plan inventory, compare operating margins and model the return on automation.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -15,7 +17,11 @@
   <header class="topo">
     <div class="topo-interno">
       <div class="identity"><span class="monogram" aria-hidden="true">F</span> Ferrari <span class="identity-sub">Software portfolio</span></div>
-      <a id="language" href="../portfolio/" hreflang="pt-BR" lang="pt-BR">Português <span aria-hidden="true">↗</span></a>
+      <div class="top-links">
+        <a class="profile" href="https://github.com/Ferrari19988" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="brief" href="assets/Ferrari-EN.pdf" download>Summary PDF ↓</a>
+        <a id="language" href="../portfolio/" hreflang="pt-BR" lang="pt-BR">Português <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -29,24 +35,69 @@
   <main id="conteudo" class="conteudo">
     <section id="painel-projects" role="tabpanel" aria-labelledby="aba-projects" tabindex="0">
       <div class="catalog-hero">
-        <div>
-          <div class="eyebrow">57 projects <span> / </span> 8 areas</div>
-          <h1>Software for everyday operations</h1>
-          <p>From inventory counts to AI-assisted order review, explore the problems I helped solve and the technology behind each project.</p>
+        <div class="hero-copy">
+          <div class="eyebrow">57 projects <span>/</span> 8 areas</div>
+          <h1>Automation and AI for operations</h1>
+          <p>I build software for teams that review orders, plan inventory and close the books. My work spans ERP integrations and the rules that determine when a person needs to step in.</p>
+          <div class="stack">Python &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; PostgreSQL</div>
+          <div class="hero-links"><a class="primary" href="#roi">Model ROI ↗</a><a href="#catalog">Browse all 57 projects ↓</a></div>
         </div>
-        <div class="shortcuts">
-          <div class="demo-label">Interactive demos</div>
-          <button type="button" class="shortcut inventario" data-go="inventario">
-            <span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <span><strong>Inventory</strong><small>Capacity and teams</small></span><span aria-hidden="true">↗</span>
-          </button>
-          <button type="button" class="shortcut financeiro" data-go="financeiro">
-            <span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <span><strong>Finance</strong><small>Income and cash flow</small></span><span aria-hidden="true">↗</span>
-          </button>
+        <div id="pack" data-match="false">
+          <div class="pack-title"><span>AI pilot · <a href="#p03">#03</a></span><span>Sample data</span></div>
+          <h2>Would you approve this order?</h2>
+          <p>The order specifies 12 pairs per pack. The original lists 3 pairs in size 37. Check the extracted quantities before submitting to the ERP.</p>
+          <div id="sizes" role="group" aria-label="Pairs per shoe size"><div><small>34</small><b>1</b></div><div><small>35</small><b>2</b></div><div><small>36</small><b>3</b></div><div><small>37</small><b id="sizeCount">2</b></div><div><small>38</small><b>2</b></div><div><small>39</small><b>1</b></div></div>
+          <div class="verdict" role="status"><strong><span id="observed">11</span> / 12</strong><span id="decision"></span></div>
+          <button type="button" id="correct">Correct to 3 pairs</button>
         </div>
       </div>
-      <div class="catalog-head">
+      <div class="proofs">
+        <article>
+          <div class="case-meta">Inventory · demo <a href="#p01">#01</a></div>
+          <h2>350 items across 32 labor hours</h2>
+          <p>I modeled workload by area and day. Six sample requests add up to two days of work for two people on eight-hour shifts. Test what happens when a plan exceeds capacity.</p>
+          <button type="button" data-go="inventario">Plan a stock count →</button>
+        </article>
+        <article>
+          <div class="case-meta">Finance · demo <a href="#p02">#02</a></div>
+          <h2>8.1% or 15.8% operating margin?</h2>
+          <p>I built navigation between income and cash flow reports. Compare two fictional scenarios and trace the BRL 36,300 difference in operating profit back to net revenue, costs and expenses.</p>
+          <button type="button" data-go="financeiro">Compare scenarios →</button>
+        </article>
+      </div>
+      <details id="roi">
+        <summary><span>How much could automation save?</span><span>ROI calculator</span></summary>
+        <p>Hypothetical inputs in Brazilian reais. Adjust the assumptions to test a scenario. These figures do not represent client results.</p>
+        <div class="model">
+          <div class="inputs">
+            <label>Process<select id="scenario">
+              <option value="orders">Order review</option>
+              <option value="inventory">Inventory counts</option>
+              <option value="finance">Financial reports</option>
+            </select></label>
+            <label><span id="unit"></span><input type="number" min="1" max="1000000" step="1" required></label>
+            <label>Before (min per task)<input type="number" min="0" max="100000" step="0.1" required></label>
+            <label>After (min per task)<input type="number" min="0" max="100000" step="0.1" required></label>
+            <label>Hourly cost (BRL)<input type="number" min="0" max="100000" step="0.01" required></label>
+            <label>Time converted to savings (%)<input type="number" min="0" max="100" step="1" required></label>
+            <label>Setup cost (BRL)<input type="number" min="0" max="100000000" step="0.01" required></label>
+            <label>Monthly running cost (BRL)<input type="number" min="0" max="100000000" step="0.01" required></label>
+          </div>
+          <div class="screen" aria-live="polite">
+            <p id="invalid" hidden>Check the highlighted fields and fill in every value.</p>
+            <div id="projection">
+              <span>Modeled first-year ROI</span>
+              <strong id="percent"></strong><dl><div><dt>Hours freed per month</dt><dd id="hours"></dd></div><div><dt>Monthly gross savings</dt><dd id="benefit"></dd></div><div><dt>Total first-year cost</dt><dd id="cost"></dd></div><div><dt>First-year net benefit</dt><dd id="net"></dd></div><div><dt>Payback period</dt><dd id="payback"></dd></div><div><dt id="minimum"></dt><dd id="threshold"></dd></div></dl>
+            </div>
+          </div>
+        </div>
+        <div class="model-links"><button type="button" id="resetROI">Reset example</button><a id="sourceProject" href="#p03">View related project →</a></div>
+        <details class="method"><summary>How the model works</summary>
+          <p>Monthly hours = volume × (minutes before − after) ÷ 60. I multiply those hours by the hourly cost and the share that translates to savings, such as avoided overtime. Use 0% if the team simply reallocates time. Extra work counts at full cost.</p>
+          <p>First-year cost = setup + 12 monthly fees. Net benefit is 12 months of gross savings minus this cost. ROI = net benefit ÷ first-year cost × 100. ROI is undefined at zero cost. Payback divides setup by positive monthly net savings. The monthly break-even volume equals first-year cost divided by 12 and by savings per task, rounded up. It is omitted if the cost or savings per task is zero or negative. This model assumes steady volume and does not discount future cash flows.</p>
+        </details>
+      </details>
+      <div class="catalog-head" id="catalog">
         <div><h2>All projects</h2><div id="total" role="status" aria-live="polite"></div></div>
         <div class="catalog-filters">
           <label>Area<select id="area"><option value="">All areas</option><option value="ai">Artificial intelligence (11)</option><option value="support">Customer support (10)</option><option value="engineering">Engineering (2)</option><option value="finance">Finance (4)</option><option value="logistics">Logistics (6)</option><option value="operations">Operations (7)</option><option value="people">People and learning (6)</option><option value="sales">Sales (11)</option></select></label>
@@ -60,6 +111,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p01" aria-label="Link to Inventory planning">#01</a></div>
           <h3>Inventory planning</h3>
           <p>How do you assign stock counts without exceeding daily capacity? The dashboard groups work into blocks, flags overload and tracks each request.</p>
+          <p class="measure"><span>What to measure</span>Daily workload above capacity in hours</p>
           <div class="tags"><span>JavaScript</span><span>PostgreSQL</span><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Block scheduling, capacity alerts and database setup for deployment.</p></details>
         </article>
@@ -67,6 +119,7 @@
           <div class="project-meta"><span>Finance</span><a href="#p02" aria-label="Link to Multi-company financial reporting">#02</a></div>
           <h3>Multi-company financial reporting</h3>
           <p>Teams can drill down from an income statement to individual business units and compare the effect on cash flow.</p>
+          <p class="measure"><span>What to measure</span>Hours to close and reconcile each business unit</p>
           <div class="tags"><span>HTML</span><span>Python</span></div>
           <details><summary>Contribution</summary><p>Financial report navigation, deep links and deployment configuration.</p></details>
         </article>
@@ -74,13 +127,15 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p03" aria-label="Link to AI-assisted order review">#03</a></div>
           <h3>AI-assisted order review</h3>
           <p>Footwear orders arrive by email. The review desk shows the PDF alongside extracted fields and checks quantities by size before approval.</p>
+          <p class="measure"><span>What to measure</span>Review minutes per approved order</p>
           <div class="tags"><span>Python</span><span>JavaScript</span><span>PostgreSQL</span></div>
-          <details><summary>Contribution</summary><p>Pilot with document parsing, size-run validation and a human approval step before ERP submission.</p></details>
+          <details><summary>Contribution</summary><p>I connected PDF, XLSX and CSV parsing to size checks and human approval before ERP submission. The pilot passed 47 application tests and 11 API tests with test data.</p></details>
         </article>
         <article class="project" id="p04" data-area="operations" data-tech="Python,JavaScript,HTML">
           <div class="project-meta"><span>Operations</span><a href="#p04" aria-label="Link to Demand and waste forecasting">#04</a></div>
           <h3>Demand and waste forecasting</h3>
           <p>A replenishment team needs to account for stock losses. The simulator shows the additional quantity to order and the assumptions for each scenario.</p>
+          <p class="measure"><span>What to measure</span>Cost of waste per unit sold</p>
           <div class="tags"><span>Python</span><span>JavaScript</span><span>HTML</span></div>
           <details><summary>Contribution</summary><p>Loss-adjusted replenishment calculations, scenario comparisons and a mobile layout.</p></details>
         </article>
@@ -88,6 +143,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p05" aria-label="Link to Transport management and profitability">#05</a></div>
           <h3>Transport management and profitability</h3>
           <p>A carrier manages freight documents and compares the economics of individual trips before closing them out.</p>
+          <p class="measure"><span>What to measure</span>Margin per shipment after tax and direct costs</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Tax calculator, freight document controls and trip profitability examples.</p></details>
         </article>
@@ -95,6 +151,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p06" aria-label="Link to CRM-connected retail assistant">#06</a></div>
           <h3>CRM-connected retail assistant</h3>
           <p>Merging CRM contacts can mix up customer histories. This assistant keeps conversations separate and hands qualified requests to sales staff.</p>
+          <p class="measure"><span>What to measure</span>Duplicate conversations per 1,000 contacts</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
           <details><summary>Contribution</summary><p>Conversation isolation, lead qualification changes and regression tests.</p></details>
         </article>
@@ -102,6 +159,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p07" aria-label="Link to Field installation scheduling">#07</a></div>
           <h3>Field installation scheduling</h3>
           <p>From initial booking to inspection, a weekly board shows scheduled work, completed installations and the evidence for each job.</p>
+          <p class="measure"><span>What to measure</span>Installations rescheduled due to booking conflicts</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Weekly closeout, linked inspection records and coordination between calendar and work board.</p></details>
         </article>
@@ -109,6 +167,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p08" aria-label="Link to Food production ERP">#08</a></div>
           <h3>Food production ERP</h3>
           <p>A food producer needs to check invoices, coordinate manufacturing and make sales information available on the factory floor.</p>
+          <p class="measure"><span>What to measure</span>Invoices requiring correction per batch</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
           <details><summary>Contribution</summary><p>Invoice review, integration between modules and access tests after environment changes.</p></details>
         </article>
@@ -116,6 +175,7 @@
           <div class="project-meta"><span>Finance</span><a href="#p09" aria-label="Link to Electronic invoicing prototype">#09</a></div>
           <h3>Electronic invoicing prototype</h3>
           <p>This prototype lets users explore Brazilian electronic invoicing in an environment separate from everyday operations.</p>
+          <p class="measure"><span>What to measure</span>Share of invoices passing the first validation</p>
           <div class="tags"><span>Python</span><span>HTML</span></div>
           <details><summary>Contribution</summary><p>Python server, demonstration interface and tests of the invoicing workflow.</p></details>
         </article>
@@ -123,6 +183,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p10" aria-label="Link to Catalog, purchasing and shipments">#10</a></div>
           <h3>Catalog, purchasing and shipments</h3>
           <p>Purchasing teams need to distinguish cancellations from deliveries and prevent duplicate shipment rows from inflating totals.</p>
+          <p class="measure"><span>What to measure</span>Duplicate shipments per 1,000 orders</p>
           <div class="tags"><span>JavaScript</span><span>PostgreSQL</span><span>HTML</span></div>
           <details><summary>Contribution</summary><p>Customer search, purchase cancellation history and shipment deduplication.</p></details>
         </article>
@@ -130,6 +191,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p11" aria-label="Link to Import operations dashboard">#11</a></div>
           <h3>Import operations dashboard</h3>
           <p>A control dashboard brings together import orders, suppliers and payment commitments using data from the business management system.</p>
+          <p class="measure"><span>What to measure</span>Time to locate a purchase in transit</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Interface and visual identity updates to the purchasing dashboard navigation.</p></details>
         </article>
@@ -137,6 +199,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p12" aria-label="Link to Assisted freight quoting">#12</a></div>
           <h3>Assisted freight quoting</h3>
           <p>Email requests go through review and quoting. When an external service hits a rate limit, the team can reuse a previously verified record.</p>
+          <p class="measure"><span>What to measure</span>Time from request to first valid quote</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Record reuse, staggered lookups and deployment tests.</p></details>
         </article>
@@ -144,6 +207,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p13" aria-label="Link to Freight invoice extraction">#13</a></div>
           <h3>Freight invoice extraction</h3>
           <p>Transport staff compare extracted invoice fields with the original document before transferring them to a management system.</p>
+          <p class="measure"><span>What to measure</span>Correctly extracted fields in a reviewed sample</p>
           <div class="tags"><span>Python</span><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Integration and evaluation of a second document parser alongside the existing workflow.</p></details>
         </article>
@@ -151,6 +215,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p14" aria-label="Link to Agricultural freight documentation">#14</a></div>
           <h3>Agricultural freight documentation</h3>
           <p>The system collects freight documents by email and helps staff reconcile transport activity against ERP records.</p>
+          <p class="measure"><span>What to measure</span>Documents still awaiting sync after 24 hours</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>ERP synchronization, company-level processing controls and pause behavior tests.</p></details>
         </article>
@@ -158,6 +223,7 @@
           <div class="project-meta"><span>Logistics</span><a href="#p15" aria-label="Link to Driver recruitment portal">#15</a></div>
           <h3>Driver recruitment portal</h3>
           <p>Truck drivers can use their phones to register for contract transport work.</p>
+          <p class="measure"><span>What to measure</span>Cost per completed driver registration</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Driver intake workflow and improvements to the mobile experience.</p></details>
         </article>
@@ -165,6 +231,7 @@
           <div class="project-meta"><span>Finance</span><a href="#p16" aria-label="Link to Collections and installment reconciliation">#16</a></div>
           <h3>Collections and installment reconciliation</h3>
           <p>Sales across business units must be matched against unpaid installments without counting a deal twice.</p>
+          <p class="measure"><span>What to measure</span>Value of unreconciled installments at close</p>
           <div class="tags"><span>Python</span></div>
           <details><summary>Contribution</summary><p>Incremental updates, deduplication by deal and business unit, and installment history.</p></details>
         </article>
@@ -172,6 +239,7 @@
           <div class="project-meta"><span>Finance</span><a href="#p17" aria-label="Link to Rate table prototype">#17</a></div>
           <h3>Rate table prototype</h3>
           <p>A web prototype presents rates from a database for internal review.</p>
+          <p class="measure"><span>What to measure</span>Difference between quoted and actual fees</p>
           <div class="tags"><span>HTML</span><span>JavaScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Adaptation of an existing proof of concept for PostgreSQL and web deployment.</p></details>
         </article>
@@ -179,6 +247,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p18" aria-label="Link to CRM for legal services">#18</a></div>
           <h3>CRM for legal services</h3>
           <p>When opening an opportunity, staff need to decide how to assign commercial responsibility and when to save the record.</p>
+          <p class="measure"><span>What to measure</span>Records that require a second save attempt</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Optional allocation step, save validation and deployment setup.</p></details>
         </article>
@@ -186,6 +255,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p19" aria-label="Link to Law firm management platform">#19</a></div>
           <h3>Law firm management platform</h3>
           <p>Finance and people teams share an environment for reporting, hiring and staff assessments.</p>
+          <p class="measure"><span>What to measure</span>Time from opening a role to the first assessment</p>
           <div class="tags"><span>PHP</span><span>Python</span><span>JavaScript</span></div>
           <details><summary>Contribution</summary><p>Integration of recruiting and talent reviews into the existing platform.</p></details>
         </article>
@@ -193,6 +263,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p20" aria-label="Link to Employee lifecycle management">#20</a></div>
           <h3>Employee lifecycle management</h3>
           <p>HR follows a person from application assessments and interviews through timekeeping and performance reviews.</p>
+          <p class="measure"><span>What to measure</span>Time entries requiring manual correction</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Drag-and-drop applications, photo-based attendance and a performance and potential grid.</p></details>
         </article>
@@ -200,6 +271,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p21" aria-label="Link to Recruiting and candidate approvals">#21</a></div>
           <h3>Recruiting and candidate approvals</h3>
           <p>Managers review applications on a staged board, approve requests and control access to departmental information.</p>
+          <p class="measure"><span>What to measure</span>Approvals blocked by missing permissions</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Fixed permission refresh and form synchronization after access changes.</p></details>
         </article>
@@ -207,6 +279,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p22" aria-label="Link to Mentorship rounds">#22</a></div>
           <h3>Mentorship rounds</h3>
           <p>Public forms collect cases for mentor sessions. New rules need to go live without interrupting applications already in progress.</p>
+          <p class="measure"><span>What to measure</span>Forms recovered after a version change</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Compatibility between form versions and changes to mentorship rules.</p></details>
         </article>
@@ -214,6 +287,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p23" aria-label="Link to Sales practice and training">#23</a></div>
           <h3>Sales practice and training</h3>
           <p>Sales representatives practice conversations with different buyer profiles and take assessments organized by learning track.</p>
+          <p class="measure"><span>What to measure</span>Negotiation scores before and after practice</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Negotiation scenarios and integration of practice sessions into the signed-in experience.</p></details>
         </article>
@@ -221,6 +295,7 @@
           <div class="project-meta"><span>People and learning</span><a href="#p24" aria-label="Link to Learning program artwork generator">#24</a></div>
           <h3>Learning program artwork generator</h3>
           <p>Students, mentors and staff use program-specific templates to produce promotional graphics.</p>
+          <p class="measure"><span>What to measure</span>Editing minutes per approved asset</p>
           <div class="tags"><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Adaptation of transparent design templates for browser-based editing.</p></details>
         </article>
@@ -228,6 +303,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p25" aria-label="Link to Workplace safety document review">#25</a></div>
           <h3>Workplace safety document review</h3>
           <p>Analysts consult case files and assessment criteria while reviewing occupational health and safety documents.</p>
+          <p class="measure"><span>What to measure</span>Documents returned for missing information</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Review console, legibility of assessment criteria and small-screen improvements.</p></details>
         </article>
@@ -235,6 +311,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p26" aria-label="Link to Review operations dashboard">#26</a></div>
           <h3>Review operations dashboard</h3>
           <p>A dashboard organizes outstanding document reviews and lets staff consult ERP records without changing them.</p>
+          <p class="measure"><span>What to measure</span>Median age of queued documents</p>
           <div class="tags"><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Read-only connector, review queue controls and documentation for an automation pilot.</p></details>
         </article>
@@ -242,6 +319,7 @@
           <div class="project-meta"><span>Operations</span><a href="#p27" aria-label="Link to Footwear customization studio">#27</a></div>
           <h3>Footwear customization studio</h3>
           <p>Shoppers choose a shoe and recolor individual regions of its image. Store staff can edit saved designs.</p>
+          <p class="measure"><span>What to measure</span>Time to publish a new color combination</p>
           <div class="tags"><span>TypeScript</span></div>
           <details><summary>Scope</summary><p>Color editor, image region segmentation and management of saved designs.</p></details>
         </article>
@@ -249,6 +327,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p28" aria-label="Link to Specialist support triage">#28</a></div>
           <h3>Specialist support triage</h3>
           <p>The service desk routes requests to specialists and helps teams spot when a conversation needs a human handoff.</p>
+          <p class="measure"><span>What to measure</span>Tickets routed correctly on the first attempt</p>
           <div class="tags"><span>Python</span><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Cancellation handling rules, specialist configuration and support analytics.</p></details>
         </article>
@@ -256,6 +335,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p29" aria-label="Link to Multichannel service analytics">#29</a></div>
           <h3>Multichannel service analytics</h3>
           <p>Support leads monitor conversations and track the share of issues resolved on first contact over time.</p>
+          <p class="measure"><span>What to measure</span>First-contact resolution rate</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>First-contact resolution trend chart, configuration updates and dashboard edition synchronization.</p></details>
         </article>
@@ -263,6 +343,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p30" aria-label="Link to Support agent supervision">#30</a></div>
           <h3>Support agent supervision</h3>
           <p>Supervisors track AI costs and audit activity, then choose which models can handle each operation.</p>
+          <p class="measure"><span>What to measure</span>Cost per response that passes review</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Provider compatibility, model selection and structured response validation.</p></details>
         </article>
@@ -270,6 +351,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p31" aria-label="Link to Technical ticket escalation">#31</a></div>
           <h3>Technical ticket escalation</h3>
           <p>When frontline support needs help, the conversation generates a technical ticket and notifies the responsible team.</p>
+          <p class="measure"><span>What to measure</span>Minutes from escalation request to ticket creation</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Direct Slack and Jira integrations and migration of the escalation queue.</p></details>
         </article>
@@ -277,6 +359,7 @@
           <div class="project-meta"><span>Engineering</span><a href="#p32" aria-label="Link to Service desk starter kit">#32</a></div>
           <h3>Service desk starter kit</h3>
           <p>A reusable foundation bundles incoming message handlers, delivery routines and documentation for new service desks.</p>
+          <p class="measure"><span>What to measure</span>Time to set up a new support desk</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Project setup, CI checks for exposed credentials and exclusion of generated artifacts.</p></details>
         </article>
@@ -284,6 +367,7 @@
           <div class="project-meta"><span>Engineering</span><a href="#p33" aria-label="Link to Software delivery standards">#33</a></div>
           <h3>Software delivery standards</h3>
           <p>Development teams can start from shared templates for product requirements, testing changes and preparing a release.</p>
+          <p class="measure"><span>What to measure</span>Defects caught before release per version</p>
           <div class="tags"><span>Markdown</span><span>Git</span></div>
           <details><summary>Contribution</summary><p>Test plans, risk assessments, code review templates and release checklists.</p></details>
         </article>
@@ -291,6 +375,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p34" aria-label="Link to Legal conversation monitoring">#34</a></div>
           <h3>Legal conversation monitoring</h3>
           <p>Law firms bring conversations from multiple channels together to identify outstanding requests and monitor client service.</p>
+          <p class="measure"><span>What to measure</span>Conversations overdue for a reply</p>
           <div class="tags"><span>Python</span><span>HTML</span><span>JavaScript</span></div>
           <details><summary>Contribution</summary><p>Messaging connectors, configurable agents and integration guides for the legal platform.</p></details>
         </article>
@@ -298,6 +383,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p35" aria-label="Link to Controlled reply pilot">#35</a></div>
           <h3>Controlled reply pilot</h3>
           <p>A team tests assisted replies on a limited set of conversations. Managers can inspect why a conversation qualifies for the pilot.</p>
+          <p class="measure"><span>What to measure</span>Suggested replies accepted without edits</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Conversation allowlist and read-only diagnostics for managers.</p></details>
         </article>
@@ -305,6 +391,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p36" aria-label="Link to Sales and retention copilot">#36</a></div>
           <h3>Sales and retention copilot</h3>
           <p>Sales teams review pipeline indicators and churn signals to prioritize customer follow-up.</p>
+          <p class="measure"><span>What to measure</span>Time to set up a new operation</p>
           <div class="tags"><span>JavaScript</span><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Project import and setup for a new business operation.</p></details>
         </article>
@@ -312,6 +399,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p37" aria-label="Link to Social media planning">#37</a></div>
           <h3>Social media planning</h3>
           <p>Teams schedule posts, coordinate work across accounts and review campaign performance through a shared calendar.</p>
+          <p class="measure"><span>What to measure</span>Time to find and reschedule a post</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Interactive performance and messaging examples and calendar navigation fixes.</p></details>
         </article>
@@ -319,6 +407,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p38" aria-label="Link to Spreadsheet campaign setup">#38</a></div>
           <h3>Spreadsheet campaign setup</h3>
           <p>Campaign operators need to map spreadsheet columns to recipients and personalized message fields.</p>
+          <p class="measure"><span>What to measure</span>Rows imported without fixes per spreadsheet</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Column mapping, duplicate header handling and simplified channel setup.</p></details>
         </article>
@@ -326,6 +415,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p39" aria-label="Link to Campaign and channel integration desk">#39</a></div>
           <h3>Campaign and channel integration desk</h3>
           <p>Operators manage contacts and campaigns while administrators configure messaging accounts and sending limits.</p>
+          <p class="measure"><span>What to measure</span>Delivery failures per 1,000 messages</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Isolated database setup, server-side credential configuration and messaging API documentation.</p></details>
         </article>
@@ -333,6 +423,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p40" aria-label="Link to Opt-in AI support">#40</a></div>
           <h3>Opt-in AI support</h3>
           <p>Staff decide when to enable AI assistance in the inbox and how to manage provider credentials across environments.</p>
+          <p class="measure"><span>What to measure</span>AI cost per conversation with AI enabled</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Integration of AI settings, optional activation and connection tests.</p></details>
         </article>
@@ -340,6 +431,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p41" aria-label="Link to CRM-connected messaging campaigns">#41</a></div>
           <h3>CRM-connected messaging campaigns</h3>
           <p>Support and marketing teams organize contacts, senders and WhatsApp campaigns using CRM data.</p>
+          <p class="measure"><span>What to measure</span>Messages sent from the wrong account</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
           <details><summary>Contribution</summary><p>Sender selection, profile continuity after session renewal and administrative controls.</p></details>
         </article>
@@ -347,6 +439,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p42" aria-label="Link to Sales conversation simulator">#42</a></div>
           <h3>Sales conversation simulator</h3>
           <p>A manager can chat with a draft agent and approve the exact configuration they just evaluated.</p>
+          <p class="measure"><span>What to measure</span>Failures caught in simulation before release</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>In-editor simulation, version approval and navigation between agents.</p></details>
         </article>
@@ -354,6 +447,7 @@
           <div class="project-meta"><span>Customer support</span><a href="#p43" aria-label="Link to ERP sales inbox">#43</a></div>
           <h3>ERP sales inbox</h3>
           <p>Sales staff handle conversations, automations and knowledge lookups in the ERP support workspace.</p>
+          <p class="measure"><span>What to measure</span>Time to find a customer order in the ERP</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>WhatsApp desk setup and preparation of the database package for version-controlled deployment.</p></details>
         </article>
@@ -361,6 +455,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p44" aria-label="Link to Audience segmentation and opt-outs">#44</a></div>
           <h3>Audience segmentation and opt-outs</h3>
           <p>Operators select audiences by tag, resume drafts and exclude contacts who opted out of future campaigns.</p>
+          <p class="measure"><span>What to measure</span>Messages sent after an opt-out</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
           <details><summary>Contribution</summary><p>Transactional contact imports, audience filtering and opt-out handling.</p></details>
         </article>
@@ -368,6 +463,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p45" aria-label="Link to Order support with human handoff">#45</a></div>
           <h3>Order support with human handoff</h3>
           <p>An order desk monitors customer conversations and takes over when the assistant needs to stop replying automatically.</p>
+          <p class="measure"><span>What to measure</span>Repeated questions after human handoff</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Explicit handoff, prevention of repeated questions and provider selection.</p></details>
         </article>
@@ -375,6 +471,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p46" aria-label="Link to Outbound message approval queue">#46</a></div>
           <h3>Outbound message approval queue</h3>
           <p>Commercial staff review suggested WhatsApp replies and reconcile deliveries that did not receive confirmation.</p>
+          <p class="measure"><span>What to measure</span>Median wait for message approval</p>
           <div class="tags"><span>Python</span><span>TypeScript</span></div>
           <details><summary>Contribution</summary><p>Initial review queue implementation, approval records and message tracking.</p></details>
         </article>
@@ -382,6 +479,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p47" aria-label="Link to Logistics agent studio">#47</a></div>
           <h3>Logistics agent studio</h3>
           <p>Logistics teams need visibility into the active model and the connection between their agent studio and data services.</p>
+          <p class="measure"><span>What to measure</span>Mismatches between selected and active models</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Active model display, environment configuration and integration of changes.</p></details>
         </article>
@@ -389,6 +487,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p48" aria-label="Link to Sales and scheduling concierge">#48</a></div>
           <h3>Sales and scheduling concierge</h3>
           <p>An assistant guides a sales conversation and checks availability before proposing meeting times.</p>
+          <p class="measure"><span>What to measure</span>Booking completion rate</p>
           <div class="tags"><span>Python</span><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Application setup, adjustment of the assistant’s scope and local demo sessions.</p></details>
         </article>
@@ -396,6 +495,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p49" aria-label="Link to Sales advisor prototype">#49</a></div>
           <h3>Sales advisor prototype</h3>
           <p>A test chat helps teams evaluate how a sales assistant handles prospects’ questions using reference material.</p>
+          <p class="measure"><span>What to measure</span>Share of reviewed replies backed by sources</p>
           <div class="tags"><span>HTML</span></div>
           <details><summary>Contribution</summary><p>Chat prototype, advisor instructions and organization of knowledge sources.</p></details>
         </article>
@@ -403,6 +503,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p50" aria-label="Link to Standalone prospecting assistant">#50</a></div>
           <h3>Standalone prospecting assistant</h3>
           <p>A dedicated application receives message events and coordinates initial outreach for a sales development team.</p>
+          <p class="measure"><span>What to measure</span>Time to first reply to a prospect</p>
           <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Nix</span></div>
           <details><summary>Contribution</summary><p>Standalone application setup, project configuration and event documentation.</p></details>
         </article>
@@ -410,6 +511,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p51" aria-label="Link to Sales lead routing">#51</a></div>
           <h3>Sales lead routing</h3>
           <p>The system coordinates campaigns, conversations and lead distribution across accounts and phone numbers.</p>
+          <p class="measure"><span>What to measure</span>Time to assign a batch of leads</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Parallel message dispatch, account selection and audio handling updates.</p></details>
         </article>
@@ -417,6 +519,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p52" aria-label="Link to Knowledge-backed assistants">#52</a></div>
           <h3>Knowledge-backed assistants</h3>
           <p>The platform brings together assistant creation, reference sources and usage analytics for a support widget.</p>
+          <p class="measure"><span>What to measure</span>Queries answered with a valid source</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Scope</summary><p>Collaborative project for assistant configuration and searchable content.</p></details>
         </article>
@@ -424,6 +527,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p53" aria-label="Link to Visual sales funnel mapping">#53</a></div>
           <h3>Visual sales funnel mapping</h3>
           <p>A visual map connects acquisition, sales and retention stages to imported conversion data.</p>
+          <p class="measure"><span>What to measure</span>Conversion between consecutive funnel stages</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Python</span></div>
           <details><summary>Scope</summary><p>Collaborative project for funnel visualization and data imports.</p></details>
         </article>
@@ -431,6 +535,7 @@
           <div class="project-meta"><span>Artificial intelligence</span><a href="#p54" aria-label="Link to Business assessments and action plans">#54</a></div>
           <h3>Business assessments and action plans</h3>
           <p>A guided interview helps identify business obstacles and organize the actions recommended by a consulting team.</p>
+          <p class="measure"><span>What to measure</span>Actions completed by the agreed deadline</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Scope</summary><p>Collaborative project covering assisted interviews, action planning and activity tracking.</p></details>
         </article>
@@ -438,6 +543,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p55" aria-label="Link to Forms and conversion experiments">#55</a></div>
           <h3>Forms and conversion experiments</h3>
           <p>The platform distributes visitors across form variants and integrates contacts and meeting data with a CRM.</p>
+          <p class="measure"><span>What to measure</span>Development dependency installation failures</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Merged a fix for the project’s development dependencies.</p></details>
         </article>
@@ -445,6 +551,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p56" aria-label="Link to Campaign link management">#56</a></div>
           <h3>Campaign link management</h3>
           <p>Teams create short links, attach tracking parameters and find campaigns by title, short code or destination.</p>
+          <p class="measure"><span>What to measure</span>Links published with complete campaign parameters</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Contribution</summary><p>Multi-field search, parameter shortcuts and click counter updates.</p></details>
         </article>
@@ -452,6 +559,7 @@
           <div class="project-meta"><span>Sales</span><a href="#p57" aria-label="Link to Lead qualification and meeting prototype">#57</a></div>
           <h3>Lead qualification and meeting prototype</h3>
           <p>An experimental workspace combines assistant personas, lead qualification and meeting availability checks.</p>
+          <p class="measure"><span>What to measure</span>Meetings booked per qualified lead</p>
           <div class="tags"><span>TypeScript</span><span>PostgreSQL</span></div>
           <details><summary>Scope</summary><p>Study version adapted from an existing project, covering scheduling tools and persona settings.</p></details>
         </article>
@@ -507,7 +615,7 @@
 
     <section id="painel-sobre" role="tabpanel" aria-labelledby="aba-sobre" tabindex="0" hidden>
       <h2>About</h2>
-      <p>This catalog covers software development, integrations, prototypes and team contributions. Each entry describes the application and the associated work. Related versions appear together.</p>
+      <p>I work on operations software, integrations and AI automation. Each entry describes my contribution or the scope of a collaborative project. The proposed metrics show how to evaluate the work.</p>
       <p>Descriptions protect client identities. The inventory and finance demos use fictional data. The site runs in the browser without registration, tracking or personal data storage.</p>
       <p>Source code and publication: <a href="https://github.com/Ferrari19988" rel="noopener noreferrer">github.com/Ferrari19988</a></p>
     </section>
@@ -515,7 +623,7 @@
 
   <footer class="rodape">
     <p>Ferrari · <a href="https://github.com/Ferrari19988" rel="noopener noreferrer">github.com/Ferrari19988</a></p>
-    <p class="rodape-nota">Version 2.0.0 · Synthetic demo data · No data collection</p>
+    <p class="rodape-nota">Version 2.1.0 · Synthetic demo data · No data collection</p>
   </footer>
 
   <script src="assets/js/fix-inventario.js"></script>
@@ -523,6 +631,7 @@
   <script src="assets/js/logica-inventario.js"></script>
   <script src="assets/js/logica-financeiro.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/impact.js"></script>
   <script src="assets/js/projects.js"></script>
 </body>
 </html>
